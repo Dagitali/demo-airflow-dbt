@@ -1,11 +1,11 @@
-# demo-airflow-dbt
+# Demo Airflow dbt
 
 Interview-ready local Northeast airport weather exposure analytics: Boston (KBOS),
 JFK (KJFK), Newark (KEWR). Python ingestion, DuckDB, dbt and Airflow.
 Same data contract, SQL, fixtures and common tests as the sibling demo.
 No corporate travel records or actual delay claims. No cloud account or API key required.
 
-## Quick start
+## Quick Start
 
 Prerequisite: [uv](https://docs.astral.sh/uv/) and Python 3.13 (uv can provision it).
 Run commands from this repository root. Source checkout is the supported execution
@@ -51,7 +51,7 @@ backfill use the common CLI with explicit dates. Enable catchup only inside
 available history. `TRAVEL_FIXTURE=1` is an explicit smoke-only override.
 
 
-## Incremental processing and recovery
+## Incremental Processing and Recovery
 
 ```sh
 uv run travel-demo run --date 2026-11-29 --fixture
@@ -65,15 +65,25 @@ Serialize all writers. Fixtures replace live data for the same date: use separat
 fact counts remain stable. Tests use temporary warehouses and include actual dbt
 builds, corrections, deletion reconciliation, failures and multi-day preservation.
 
-## Standards and further reading
+## Standards and Further Reading
 
 - [Architecture, tradeoffs and interview walkthrough](docs/ARCHITECTURE.md)
 - [Source evaluation, units and risk interpretation](docs/SOURCES.md)
 - [Local verification evidence](docs/VERIFICATION.md)
 - `uv.lock` records each project's resolved environment; CI uses `uv sync --frozen`.
 - Popo consumer policy is in `pyproject.toml`. Optional local check:
-  `uv run --with ../popo popo check-python-policy --root "$PWD"`.
+  `uv run make guardrails`.
 
 This private Dagitali repository is hosted at https://github.com/Dagitali/demo-airflow-dbt.
 GitHub Actions provides CI; local verification evidence is recorded separately.
 No production deployment is implied.
+
+## Contributing and License
+
+See [contributing](CONTRIBUTING.md), [security](SECURITY.md),
+[changelog](CHANGELOG.md) and the [MIT license](LICENSE).
+
+## Quality and Shared Contracts
+
+Run `uv run make check-pre-push` for the complete offline gate.
+See [publication and parity policy](docs/PUBLICATION.md).
