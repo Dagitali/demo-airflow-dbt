@@ -1,0 +1,79 @@
+# demo-airflow-dbt
+
+Interview-ready local Northeast airport weather exposure analytics: Boston (KBOS),
+JFK (KJFK), Newark (KEWR). Python ingestion, DuckDB, dbt and Airflow.
+Same data contract, SQL, fixtures and common tests as the sibling demo.
+No corporate travel records or actual delay claims. No cloud account or API key required.
+
+## Quick start
+
+Prerequisite: [uv](https://docs.astral.sh/uv/) and Python 3.13 (uv can provision it).
+Run commands from this repository root. Source checkout is the supported execution
+layout: dbt models and fixtures are repository assets, not wheel package resources.
+
+```sh
+uv sync --frozen
+make demo
+make test
+make lint
+make backfill
+# Live previous complete UTC day; requires internet:
+make live
+```
+
+`make demo` uses clearly labeled synthetic weather dated 2026-11-29, including normal,
+elevated and unknown observations. `make live` always calls NWS and fails on an
+unavailable API; it never silently substitutes fixtures. `TRAVEL_WAREHOUSE` can set
+an absolute alternative DuckDB path. Default: `data/travel.duckdb`.
+
+Query results with Python:
+
+```sh
+uv run python -c "import duckdb; print(duckdb.connect('data/travel.duckdb').sql('select * from analytics.mart_airport_day order by observation_date, station'))"
+```
+
+## Orchestrator
+
+```sh
+export AIRFLOW_HOME="$PWD/.airflow"
+export AIRFLOW__CORE__DAGS_FOLDER="$PWD/dags"
+export AIRFLOW__CORE__LOAD_EXAMPLES=False
+uv run airflow db migrate
+uv run python scripts/smoke_orchestrator.py
+# Interactive service (Ctrl-C to stop):
+uv run airflow standalone
+```
+
+TaskFlow DAG `travel_weather`: extract -> transform, 06:00 UTC daily, previous
+scheduled data interval's UTC calendar date, retries=2, max_active_runs=1,
+catchup=False to avoid accidental requests beyond NWS retention. For a live
+backfill use the common CLI with explicit dates. Enable catchup only inside
+available history. `TRAVEL_FIXTURE=1` is an explicit smoke-only override.
+
+
+## Incremental processing and recovery
+
+```sh
+uv run travel-demo run --date 2026-11-29 --fixture
+uv run travel-demo run --date 2026-11-29 --fixture  # idempotent replay
+uv run travel-demo backfill --date 2026-11-28 --end 2026-11-29 --fixture
+uv run travel-demo build --date 2026-11-29         # recover failed dbt step
+```
+
+Serialize all writers. Fixtures replace live data for the same date: use separate
+`TRAVEL_WAREHOUSE` paths when comparing them. Audits append on successful replays;
+fact counts remain stable. Tests use temporary warehouses and include actual dbt
+builds, corrections, deletion reconciliation, failures and multi-day preservation.
+
+## Standards and further reading
+
+- [Architecture, tradeoffs and interview walkthrough](docs/ARCHITECTURE.md)
+- [Source evaluation, units and risk interpretation](docs/SOURCES.md)
+- [Local verification evidence](docs/VERIFICATION.md)
+- `uv.lock` records each project's resolved environment; CI uses `uv sync --frozen`.
+- Popo consumer policy is in `pyproject.toml`. Optional local check:
+  `uv run --with ../popo popo check-python-policy --root "$PWD"`.
+
+This private Dagitali repository is hosted at https://github.com/Dagitali/demo-airflow-dbt.
+GitHub Actions provides CI; local verification evidence is recorded separately.
+No production deployment is implied.
