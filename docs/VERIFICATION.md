@@ -48,7 +48,7 @@ is awaited so no shutdown connection error remains in the final smoke log.
 
 ## Limits of This Verification
 
-CI configuration is provided, but GitHub-hosted CI was not run. Interactive web
+The original verification preceded hosted CI; subsequent results are below. Interactive web
 servers and persistent scheduler daemons were not exercised. Live HTTP access
 can change; NWS retention limits historical replay and missing values remain
 explicit. No BTS actual-delay ingestion or FAA/OpenSky integration is implemented.
