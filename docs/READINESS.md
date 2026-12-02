@@ -18,9 +18,8 @@
 
 ## Review and Release Routing
 
-Review the feature PR into develop first. The draft develop-to-main release PR
-will automatically include these changes after the feature PR is approved and
-merged by a maintainer. No PR was merged, package published or visibility changed.
+Review the feature PR into develop first. The draft release/public-readiness-0.1.0 PR targets main and snapshots this
+feature candidate. It depends on approval of the feature PR before integration. No PR was merged, package published or visibility changed.
 
 ## Hosted Blockers
 
