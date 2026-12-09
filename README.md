@@ -12,7 +12,7 @@ Run commands from this repository root. Source checkout is the supported executi
 layout: dbt models and fixtures are repository assets, not wheel package resources.
 
 ```sh
-uv sync --frozen
+make install
 make demo
 make test
 make lint
@@ -29,7 +29,7 @@ an absolute alternative DuckDB path. Default: `data/travel.duckdb`.
 Query results with Python:
 
 ```sh
-uv run python -c "import duckdb; print(duckdb.connect('data/travel.duckdb').sql('select * from analytics.mart_airport_day order by observation_date, station'))"
+uv run --no-sync python -c "import duckdb; print(duckdb.connect('data/travel.duckdb').sql('select * from analytics.mart_airport_day order by observation_date, station'))"
 ```
 
 ## Orchestrator
@@ -39,7 +39,7 @@ export AIRFLOW_HOME="$PWD/.airflow"
 export AIRFLOW__CORE__DAGS_FOLDER="$PWD/dags"
 export AIRFLOW__CORE__LOAD_EXAMPLES=False
 uv run airflow db migrate
-uv run python scripts/smoke_orchestrator.py
+uv run --no-sync python scripts/smoke_orchestrator.py
 # Interactive service (Ctrl-C to stop):
 uv run airflow standalone
 ```
@@ -54,10 +54,10 @@ available history. `TRAVEL_FIXTURE=1` is an explicit smoke-only override.
 ## Incremental Processing and Recovery
 
 ```sh
-uv run travel-demo run --date 2026-11-29 --fixture
-uv run travel-demo run --date 2026-11-29 --fixture  # idempotent replay
-uv run travel-demo backfill --date 2026-11-28 --end 2026-11-29 --fixture
-uv run travel-demo build --date 2026-11-29         # recover failed dbt step
+uv run --no-sync travel-demo run --date 2026-11-29 --fixture
+uv run --no-sync travel-demo run --date 2026-11-29 --fixture  # idempotent replay
+uv run --no-sync travel-demo backfill --date 2026-11-28 --end 2026-11-29 --fixture
+uv run --no-sync travel-demo build --date 2026-11-29         # recover failed dbt step
 ```
 
 Serialize all writers. Fixtures replace live data for the same date: use separate
@@ -70,11 +70,11 @@ builds, corrections, deletion reconciliation, failures and multi-day preservatio
 - [Architecture, tradeoffs and interview walkthrough](docs/ARCHITECTURE.md)
 - [Source evaluation, units and risk interpretation](docs/SOURCES.md)
 - [Local verification evidence](docs/VERIFICATION.md)
-- `uv.lock` records each project's resolved environment; CI uses `uv sync --frozen`.
+- `uv.lock` records each project's resolved environment; CI uses `make install`.
 - Popo consumer policy is in `pyproject.toml`. Optional local check:
-  `uv run make guardrails`.
+  `make self-check`.
 
-This private Dagitali repository is hosted at https://github.com/Dagitali/demo-airflow-dbt.
+This Dagitali repository is hosted at https://github.com/Dagitali/demo-airflow-dbt.
 GitHub Actions provides CI; local verification evidence is recorded separately.
 No production deployment is implied.
 
@@ -85,7 +85,7 @@ See [contributing](CONTRIBUTING.md), [security](SECURITY.md),
 
 ## Quality and Shared Contracts
 
-Run `uv run make check-pre-push` for the complete offline gate.
+Run `make check-pre-push` for the complete offline gate.
 See [publication and parity policy](docs/PUBLICATION.md).
 
 ## Example Data Flow
