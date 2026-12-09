@@ -2,13 +2,14 @@
 
 import os
 from datetime import timedelta
+from pathlib import Path
 from typing import Any
 
 import pendulum
 from airflow.sdk import dag, task
 from airflow.timetables.interval import CronDataIntervalTimetable
 
-from travel_demo.pipeline import dbt, ingest
+from travel_demo.pipeline import publish, stage
 
 
 @dag(
@@ -35,7 +36,7 @@ def travel_weather() -> None:
         Returns
         -------
         str
-            ISO date for the downstream dbt build.
+            Immutable capture manifest for downstream publication.
 
         Raises
         ------
@@ -43,24 +44,23 @@ def travel_weather() -> None:
             If extraction or partition validation fails.
         """
         day = data_interval_start.date().isoformat()
-        ingest(day, fixture=os.environ.get('TRAVEL_FIXTURE') == '1')
-        return day
+        return str(stage(day, fixture=os.environ.get('TRAVEL_FIXTURE') == '1'))
 
     @task
-    def transform(day: str) -> None:
+    def transform(manifest: str) -> None:
         """Build and test the selected partition with dbt.
 
         Parameters
         ----------
-        day : str
-            ISO UTC partition returned by extraction.
+        manifest : str
+            Immutable capture returned by extraction.
 
         Raises
         ------
         Exception
             If date validation or dbt execution fails.
         """
-        dbt('build', day)
+        publish(Path(manifest))
 
     transform(extract())
 
