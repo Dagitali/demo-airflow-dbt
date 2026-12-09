@@ -38,10 +38,10 @@ uv run --no-sync python -c "import duckdb; print(duckdb.connect('data/travel.duc
 export AIRFLOW_HOME="$PWD/.airflow"
 export AIRFLOW__CORE__DAGS_FOLDER="$PWD/dags"
 export AIRFLOW__CORE__LOAD_EXAMPLES=False
-uv run airflow db migrate
+uv run --no-sync airflow db migrate
 uv run --no-sync python scripts/smoke_orchestrator.py
 # Interactive service (Ctrl-C to stop):
-uv run airflow standalone
+uv run --no-sync airflow standalone
 ```
 
 TaskFlow DAG `travel_weather`: extract -> transform, 06:00 UTC daily, previous
@@ -70,7 +70,7 @@ builds, corrections, deletion reconciliation, failures and multi-day preservatio
 - [Architecture, tradeoffs and interview walkthrough](docs/ARCHITECTURE.md)
 - [Source evaluation, units and risk interpretation](docs/SOURCES.md)
 - [Local verification evidence](docs/VERIFICATION.md)
-- `uv.lock` records each project's resolved environment; CI uses `make install`.
+- `uv.lock` records each project's resolved environment; CI installs with `uv sync --locked`.
 - Popo consumer policy is in `pyproject.toml`. Optional local check:
   `make self-check`.
 
@@ -101,3 +101,5 @@ flowchart LR
 The fixture produces 4 observations per airport/day: 2 elevated, 1 unknown and
 1 normal. The elevated observation percentage is 50%; it is not a flight-delay
 rate. `make demo` demonstrates one day and `make backfill` demonstrates two.
+
+See [dependency policy and advisory checks](docs/DEPENDENCIES.md).
