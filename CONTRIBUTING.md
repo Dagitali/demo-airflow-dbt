@@ -24,12 +24,11 @@ in a PR.
 
 ## Python and Documentation
 
-Use single quotes, 88-character Python lines and NumPy-style public docstrings
-with 79-character documentation lines. Describe parameters, return values,
-exceptions, UTC dates, units and side effects. Keep runtime metadata in
-`pyproject.toml`. Keep README commands synchronized with Make and CI.
-Shared contracts must match the sibling demos; orchestration details may differ.
-Record user-visible changes in CHANGELOG.md and verification with dated evidence.
+Use single quotes, 88-character Python lines and NumPy-style public docstrings with 79-character
+documentation lines.  Describe parameters, return values, exceptions, UTC dates, units and side
+effects.  Keep runtime metadata in `pyproject.toml`.  Keep README commands synchronized with Make
+and CI.  Shared contracts must match the sibling demos; orchestration details may differ.  Record
+user-visible changes in CHANGELOG.md and verification with dated evidence.
 
 ## Data Interpretation
 
