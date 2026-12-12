@@ -64,7 +64,9 @@ See [release preparation](docs/releases/v0.1.5.md).
 ## 0.1.4 and Earlier
 
 These notes were already present in the v0.1.4 tag.  They are retained as the historical baseline
-and are not newly introduced by 0.1.5.
+and are not newly introduced by 0.1.5.  See the
+[historical tag records](docs/releases/README.md#historical-tag-records) for version-specific scope
+and original tag/metadata evidence.
 
 - Reject stale locks and keep validation commands free of environment syncing.
 - Serialize checks before smoke, honor alternate hook environments, and parse Markdown headings
