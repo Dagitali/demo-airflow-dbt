@@ -57,5 +57,5 @@ a finite nonnegative wait in seconds; the default is 30.  Lock files are persist
 removed while writers may be waiting.  Process exit releases the kernel lock automatically.
 Linux/macOS local filesystems are supported.  Readers, external non-cooperating writers, distributed
 execution and network-filesystem guarantees are outside the lock contract.  Raw/dbt remain separate
-transactions, not an atomic reader snapshot.  Scheduler integrations stage immutable captures before locked
-publication.
+transactions, not an atomic reader snapshot.  Scheduler integrations stage immutable captures before
+locked publication.

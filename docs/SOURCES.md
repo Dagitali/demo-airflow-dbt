@@ -13,10 +13,10 @@ Maintainer Notes
 
 # Source Selection and Contracts
 
-Evaluated 2026-12-01.  The orchestration demos use the same NWS airport weather contract.  No employee,
-expense, itinerary or synthetic corporate records are included.  The committed test weather is
-deliberately synthetic and marked `synthetic_fixture`.  Live rows are marked `nws_live`; replaying a
-date replaces its provenance along with its rows.
+Evaluated 2026-12-01.  The orchestration demos use the same NWS airport weather contract.  No
+employee, expense, itinerary or synthetic corporate records are included.  The committed test
+weather is deliberately synthetic and marked `synthetic_fixture`.  Live rows are marked `nws_live`;
+replaying a date replaces its provenance along with its rows.
 
 | Source | Suitability | Decision |
 | --- | --- | --- |

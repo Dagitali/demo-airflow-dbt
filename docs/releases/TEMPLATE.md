@@ -13,9 +13,9 @@ Maintainer Notes
 
 # Release Record Template
 
-Copy this structure to `vMAJOR.MINOR.PATCH.md` after agreeing the candidate scope. Replace all
-placeholders and record only verified facts. Use an explicit preparation date/status for an
-untagged candidate; final-form prose does not create a tag or publication. Follow the
+Copy this structure to `vMAJOR.MINOR.PATCH.md` after agreeing the candidate scope.  Replace all
+placeholders and record only verified facts.  Use an explicit preparation date/status for an
+untagged candidate; final-form prose does not create a tag or publication.  Follow the
 [release policy] for review and authorization.
 
 - [Highlights](#highlights)
@@ -42,7 +42,8 @@ Describe dependency, shared SQL, schema, configuration and upgrade effects.
 
 ### Breaking Changes
 
-Identify confirmed breaks and migration steps; distinguish no recorded change from tested compatibility.
+Identify confirmed breaks and migration steps; distinguish no recorded change from tested
+compatibility.
 
 ### Deprecations
 
@@ -54,13 +55,13 @@ State supported execution layout and platform boundaries without inheriting upst
 
 ## Validation
 
-Record revision, date, commands and completed local/hosted outcomes. Identify pending checks and
-link evidence. Do not reuse results from another revision or imply advisory results are permanent.
+Record revision, date, commands and completed local/hosted outcomes.  Identify pending checks and
+link evidence.  Do not reuse results from another revision or imply advisory results are permanent.
 
 ## Deployment and Rollback
 
-Explain explicit setup and recovery effects. Preserve raw archives and warehouses; assess schema
-compatibility before reverting code. Note that raw and dbt transactions are separate. Merging,
+Explain explicit setup and recovery effects.  Preserve raw archives and warehouses; assess schema
+compatibility before reverting code.  Note that raw and dbt transactions are separate.  Merging,
 tagging and publication remain separately authorized operations.
 
 ## Known Limitations and Follow-Up

@@ -33,7 +33,7 @@ Quality: unit/range/station/time contracts before load, PK uniqueness, explicit 
 per-date airport coverage, mart grain and metric bounds, full raw/fact reconciliation.  No minimum
 observation cadence is enforced: coverage is a presence check, not proof of 24-hour completeness.
 Monitor observation counts and missingness before real decisions.  Captured manifests can be
-validated and restored with the public stage/replay CLI. See [archive replay].
+validated and restored with the public stage/replay CLI.  See [archive replay].
 
 - [Operational Boundaries](#operational-boundaries)
 - [Five-Minute Interview Story](#five-minute-interview-story)
@@ -71,15 +71,15 @@ Popo uses the immutable heading-anchor fix based on v0.24.6, declared in pyproje
 `.make`, with source hashes and reviewed adaptations recorded in `.make/upstream.json`.  See the
 [Make guide].
 
-The consumers use the same pinned external dbt models/tests and matching fixture contracts.  ETLPlus uses its
-published client and transform APIs in its own demo; Airflow and Dagster retain their
+The consumers use the same pinned external dbt models/tests and matching fixture contracts.  ETLPlus
+uses its published client and transform APIs in its own demo; Airflow and Dagster retain their
 domain-specific requests adapter.  See each project's source and dependency policy for the current
 installed baseline.
 
 ## Shared Transformations
 
-Models and SQL tests now come from the pinned [shared dbt setup].  The consumer owns
-its profile and orchestration rather than editable SQL copies.
+Models and SQL tests now come from the pinned [shared dbt setup].  The consumer owns its profile and
+orchestration rather than editable SQL copies.
 
 [Make guide]: ../.make/README.md
 [architecture]: ../ARCHITECTURE.md

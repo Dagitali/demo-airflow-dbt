@@ -13,9 +13,9 @@ Maintainer Notes
 
 # Verification History
 
-These dated snapshots preserve evidence for particular revisions. They do not establish the
-current checkout’s test counts, dependency baseline or hosted settings. Use the
-[testing guide] for maintained validation procedures.
+These dated snapshots preserve evidence for particular revisions.  They do not establish the current
+checkout’s test counts, dependency baseline or hosted settings.  Use the [testing guide] for
+maintained validation procedures.
 
 - [Release 0.2.0 Verification](#release-020-verification)
 - [Shared dbt Git Package Verification](#shared-dbt-git-package-verification)

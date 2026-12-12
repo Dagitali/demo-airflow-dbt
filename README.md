@@ -19,8 +19,8 @@ Models and SQL tests come from public `demo-dbt-travel` through a commit-pinned 
 
 Interview-ready local Northeast airport weather exposure analytics: Boston (KBOS), JFK (KJFK),
 Newark (KEWR).  Python ingestion, DuckDB, dbt and Airflow.  Shared SQL and comparable data
-contracts, fixtures and common tests across the orchestration demos. No corporate travel records
-or actual delay claims. No cloud account or API key required.
+contracts, fixtures and common tests across the orchestration demos.  No corporate travel records or
+actual delay claims.  No cloud account or API key required.
 
 - [Quick Start](#quick-start)
 - [Orchestrator](#orchestrator)
@@ -32,9 +32,9 @@ or actual delay claims. No cloud account or API key required.
 
 ## Quick Start
 
-Prerequisite: [uv] and Python 3.13 (uv can provision it).  Run commands
-from this repository root.  Source checkout is the supported execution layout: dbt models and
-fixtures are repository assets, not wheel package resources.
+Prerequisite: [uv] and Python 3.13 (uv can provision it).  Run commands from this repository root.
+Source checkout is the supported execution layout: dbt models and fixtures are repository assets,
+not wheel package resources.
 
 ```sh
 make install
@@ -74,7 +74,6 @@ interval's UTC calendar date, retries=2, max_active_runs=1, catchup=False to avo
 requests beyond NWS retention.  For a live backfill use the common CLI with explicit dates.  Enable
 catchup only inside available history.  `TRAVEL_FIXTURE=1` is an explicit smoke-only override.
 
-
 ## Incremental Processing and Recovery
 
 ```sh
@@ -91,25 +90,22 @@ dbt builds, corrections, deletion reconciliation, failures and multi-day preserv
 
 ## Standards and Further Reading
 
-Use the [Documentation index] for maintained user and contributor guides.
-[Architecture] explains reusable component ownership; the
-[scenario walkthrough] and [source evaluation] explain
-weather units and metric interpretation. [shared dbt setup] and
-[archive replay] cover package ownership and recovery.
+Use the [Documentation index] for maintained user and contributor guides.  [Architecture] explains
+reusable component ownership; the [scenario walkthrough] and [source evaluation] explain weather
+units and metric interpretation.  [shared dbt setup] and [archive replay] cover package ownership
+and recovery.
 
-See [release archive] for version-specific scope and upgrades.
-After pulling changes, run `make install` before `make check`: Git does not install ignored
-generated dependencies. Current package pins belong in committed metadata, not copied setup policy.
+See [release archive] for version-specific scope and upgrades.  After pulling changes, run
+`make install` before `make check`: Git does not install ignored generated dependencies.  Current
+package pins belong in committed metadata, not copied setup policy.
 
 ## Contributing and License
 
-See [contributing guide], [security policy], [changelog] and the
-[MIT License].
+See [contributing guide], [security policy], [changelog] and the [MIT License].
 
 ## Quality and Shared Contracts
 
-Run `make check-pre-push` for the complete offline gate.  See
-[release policy].
+Run `make check-pre-push` for the complete offline gate.  See [release policy].
 
 ## Example Data Flow
 

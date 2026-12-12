@@ -18,15 +18,14 @@ reporting is a public-repository feature and cannot be verified while this repos
 private.  Before public visibility, maintainers must enable it and verify the Report a Vulnerability
 form.  Until then, do not post vulnerability details or credentials in public issues.
 
-The repository administrator is [djrlj694].  A monitored private reporting
-contact must be confirmed before publication; an organization profile alone does not establish
-such a channel.  For existing private collaborators, use an already
-established private channel to coordinate a report.  A public GitHub profile link is not a private
-inbox.
+The repository administrator is [djrlj694].  A monitored private reporting contact must be confirmed
+before publication; an organization profile alone does not establish such a channel.  For existing
+private collaborators, use an already established private channel to coordinate a report.  A public
+GitHub profile link is not a private inbox.
 
 Reports should identify affected revisions, impact and reproduction with synthetic inputs.  Keep
-secrets and personal records out of source and logs.  See
-[release policy] for hosted settings blockers.
+secrets and personal records out of source and logs.  See [release policy] for hosted settings
+blockers.
 
 [release policy]: docs/PUBLICATION.md
 [djrlj694]: https://github.com/djrlj694

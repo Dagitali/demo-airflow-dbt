@@ -21,8 +21,7 @@ Maintainer Notes
 
 ## Reviewed Baseline
 
-Popo uses the immutable Markdown-anchor fix from
-[Popo PR #18] at commit
+Popo uses the immutable Markdown-anchor fix from [Popo PR #18] at commit
 `5c6af66b0c02bba310f004cae5016c9478702037`, based on v0.24.6.  This review commit preserves GitHub
 heading separators; review the upstream fix before release integration.  The adopted Make includes
 retain their original released provenance in `.make/upstream.json`. markdown-it-py requires

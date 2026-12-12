@@ -13,17 +13,18 @@ Maintainer Notes
 
 ## Problem and Resulting Behavior
 
-Describe the trigger, previous behavior and resulting behavior. Follow the [contributing guide]
-for review scope and conventions.
+Describe the trigger, previous behavior and resulting behavior.  Follow the [contributing guide] for
+review scope and conventions.
 
 ## Validation
 
-List commands and results; distinguish local results from hosted CI. Use the [testing guide]
-to select applicable checks and state any material verification limits.
+List commands and results; distinguish local results from hosted CI.  Use the [testing guide] to
+select applicable checks and state any material verification limits.
 
 ## Compatibility
 
-Describe effects on public interfaces, shared contracts, fixtures, backfills and related integrations.
+Describe effects on public interfaces, shared contracts, fixtures, backfills and related
+integrations.
 
 [contributing guide]: ../CONTRIBUTING.md
 [testing guide]: ../docs/TESTING.md

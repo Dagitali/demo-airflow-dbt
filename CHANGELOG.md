@@ -79,9 +79,8 @@ This entry describes a prepared candidate, not an existing tag or publication.  
 ## 0.1.4 and Earlier
 
 These notes were already present in the v0.1.4 tag.  They are retained as the historical baseline
-and are not newly introduced by 0.1.5.  See the
-[historical tag records][reading guide] for version-specific scope
-and original tag/metadata evidence.
+and are not newly introduced by 0.1.5.  See the [historical tag records][reading guide] for
+version-specific scope and original tag/metadata evidence.
 
 - Reject stale locks and keep validation commands free of environment syncing.
 - Serialize checks before smoke, honor alternate hook environments, and parse Markdown headings

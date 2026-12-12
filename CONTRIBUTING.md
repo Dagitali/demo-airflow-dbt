@@ -49,8 +49,8 @@ user-visible changes in CHANGELOG.md and verification with dated evidence.
 
 The weather risk metric is a transparent exposure heuristic, not actual delays, a prediction or
 corporate expense data.  Fixtures are explicitly synthetic weather.  Preserve nulls, unit
-validation, atomic raw partition replacement and dbt tests.  See
-[scenario walkthrough] and [source evaluation].
+validation, atomic raw partition replacement and dbt tests.  See [scenario walkthrough] and
+[source evaluation].
 
 ## Local Guardrails
 
@@ -85,12 +85,12 @@ outside fenced examples.
 ## Make Architecture
 
 The root Makefile follows Popo's variable/include/project-target layout.  Shared rules live under
-[Make guide].  Put `.PHONY: name` directly above each phony target, add a `##` help
-description, and use overridable command/path variables.  Keep project orchestration in the root and
-generic rules in includes.  `make` runs the ordinary quality gate; `make help` lists targets.
-`make lint` checks both Ruff lint and formatting, as in Popo.  Setup/hook installation are explicit.
-Use `make install` for the validated locked environment and `make hooks` for the PATH-safe
-installer.  `uv run --no-sync make ...` is available if an explicit wrapper is needed.
+[Make guide].  Put `.PHONY: name` directly above each phony target, add a `##` help description, and
+use overridable command/path variables.  Keep project orchestration in the root and generic rules in
+includes.  `make` runs the ordinary quality gate; `make help` lists targets.  `make lint` checks
+both Ruff lint and formatting, as in Popo.  Setup/hook installation are explicit.  Use
+`make install` for the validated locked environment and `make hooks` for the PATH-safe installer.
+`uv run --no-sync make ...` is available if an explicit wrapper is needed.
 
 ## Locked Validation and Alternate Environments
 
@@ -112,24 +112,23 @@ normal gate and local commit checks.
 Run `make supply-chain` to validate locked origins and artifact hashes offline.  Dependency updates
 must pass the full gate and real fixture smoke; expanding a major-version range alone does not
 establish API compatibility.  The connection execute/fetch API supports the current DuckDB 2 lock
-and the declared 1.x range.  See [dependency policy] for advisory checks and
-exclusions.
+and the declared 1.x range.  See [dependency policy] for advisory checks and exclusions.
 
 ## Documentation Style
 
-Use a file-overview HTML comment naming the file, project/path, purpose and maintainer notes.
-Keep issue-template YAML frontmatter first. Use a contents list for guides with subsections and
-Title Case at every heading level, preserving product names, acronyms and code identifiers.
-Use reference-style links for document paths and URLs; keep fragment-only contents links inline.
-Keep reference-link definitions together at the bottom of each document. Sort them
-lexicographically by destination URL or path exactly as written (case-sensitive), then by label
-as a tie-breaker. Preserve destination casing, fragments and encoding. For equivalent guides,
-reuse the reference labels from the corresponding Popo document, including their capitalization;
-keep scenario-specific labels when no equivalent exists. Do not duplicate definitions that differ
-only by label case. Prefer generic procedures with explicit configurable inputs; keep
-scenario-specific units, fixtures and interpretation in the scenario guides.
-Do not copy Popo’s package-publication, platform-support or governance promises into this demo.
-Use the [documentation index] to find the canonical guide for a task.
+Use a file-overview HTML comment naming the file, project/path, purpose and maintainer notes.  Keep
+issue-template YAML frontmatter first.  Use a contents list for guides with subsections and Title
+Case at every heading level, preserving product names, acronyms and code identifiers.  Use
+reference-style links for document paths and URLs; keep fragment-only contents links inline.  Keep
+reference-link definitions together at the bottom of each document.  Sort them lexicographically by
+destination URL or path exactly as written (case-sensitive), then by label as a tie-breaker.
+Preserve destination casing, fragments and encoding.  For equivalent guides, reuse the reference
+labels from the corresponding Popo document, including their capitalization; keep scenario-specific
+labels when no equivalent exists.  Do not duplicate definitions that differ only by label case.
+Prefer generic procedures with explicit configurable inputs; keep scenario-specific units, fixtures
+and interpretation in the scenario guides.  Do not copy Popo’s package-publication, platform-support
+or governance promises into this demo.  Use the [documentation index] to find the canonical guide
+for a task.
 
 ## Documentation Synchronization
 
@@ -143,12 +142,12 @@ Use the [documentation index] to find the canonical guide for a task.
 | Release scope and evidence | Reviewed diff, metadata, tags and dated execution records | [changelog] and [release archive] |
 | Hosted protections and reporting | Live settings and maintainer-confirmed contact | [security policy] and [readiness guide] |
 
-Search references when behavior changes and update the smallest set of maintained guides.
-Link to canonical explanations instead of copying procedures into release records or agent
-instructions. Preserve historical evidence and distinguish it from current claims. Workflow
-files describe intended automation, not proof of hosted configuration. Documentation work does
-not authorize changes to implementation, permissions, publication or repository settings.
-Run `make docs-check` and review accuracy, external links and private content separately.
+Search references when behavior changes and update the smallest set of maintained guides.  Link to
+canonical explanations instead of copying procedures into release records or agent instructions.
+Preserve historical evidence and distinguish it from current claims.  Workflow files describe
+intended automation, not proof of hosted configuration.  Documentation work does not authorize
+changes to implementation, permissions, publication or repository settings.  Run `make docs-check`
+and review accuracy, external links and private content separately.
 
 [Make guide]: .make/README.md
 [architecture]: ARCHITECTURE.md

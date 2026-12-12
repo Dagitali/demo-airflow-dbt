@@ -41,9 +41,8 @@ feature work.  Integrate approved develop changes into main through a separately
 process.  No document authorizes automatic merging, visibility changes, repository-rule changes,
 tags or package publishing.
 
-See [release policy] for the maintainer checklist and
-[verification history] for execution evidence.  Historical branch names and test
-counts describe their dated snapshots, not current routing.
+See [release policy] for the maintainer checklist and [verification history] for execution evidence.
+Historical branch names and test counts describe their dated snapshots, not current routing.
 
 ## Hosted Settings to Confirm
 
@@ -55,10 +54,10 @@ pass.
 
 ## Reviewed Tooling Baseline
 
-Read [dependency policy] and the committed metadata for the current reviewed
-baseline. The declared Popo source may include an immutable review commit after a release;
-review that upstream change before integration rather than assuming a version label proves
-compatibility. Make-source provenance is independently recorded in `.make/upstream.json`.
+Read [dependency policy] and the committed metadata for the current reviewed baseline.  The declared
+Popo source may include an immutable review commit after a release; review that upstream change
+before integration rather than assuming a version label proves compatibility.  Make-source
+provenance is independently recorded in `.make/upstream.json`.
 
 [dependency policy]: DEPENDENCIES.md
 [release policy]: PUBLICATION.md

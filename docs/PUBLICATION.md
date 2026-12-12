@@ -49,9 +49,9 @@ not regenerate hashes to suppress unexplained drift.
 
 ## Environments and Hooks
 
-Use the canonical [environment and hook instructions].
-Select the same environment during setup and hook installation; validation must use installed
-tools without implicit synchronization. [testing guide] explains gate selection.
+Use the canonical [environment and hook instructions].  Select the same environment during setup and
+hook installation; validation must use installed tools without implicit synchronization.
+[testing guide] explains gate selection.
 
 ## Maintainer Checklist
 
@@ -64,8 +64,8 @@ tools without implicit synchronization. [testing guide] explains gate selection.
 
 The 2026-12-02 hosted audit recorded private-plan protection/reporting restrictions.  Recheck those
 settings at publication.  Proposed settings remain reviewable in `config/branch-protection.json`;
-the file does not establish hosted enforcement.  See [security policy] for the reporting boundary and
-[verification history] for dated evidence.
+the file does not establish hosted enforcement.  See [security policy] for the reporting boundary
+and [verification history] for dated evidence.
 
 This is a source-checkout demo.  Distribution publishing and automated deployment are intentionally
 outside its quality/release contract.
@@ -73,10 +73,9 @@ outside its quality/release contract.
 ## GitFlow Release Preparation
 
 Start `release/MAJOR.MINOR.PATCH` from the reviewed develop baseline and open a release PR into
-main. Keep release-branch changes limited to approved fixes, version consistency, final
-changelog/release notes and evidence. Use the [release archive] and
-[release notes template] for candidate-specific scope. Features belong in reviewed
-feature PRs into develop.
+main.  Keep release-branch changes limited to approved fixes, version consistency, final
+changelog/release notes and evidence.  Use the [release archive] and [release notes template] for
+candidate-specific scope.  Features belong in reviewed feature PRs into develop.
 
 Prepare versioned notes in final release form, with an explicit date, upgrade instructions and
 operating boundaries.  This editorial convention does not create a Git tag, GitHub release or

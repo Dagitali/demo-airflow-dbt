@@ -20,10 +20,9 @@ Maintainer Notes
 
 ## Ownership and Installation
 
-Models and SQL tests are owned by the public
-[demo-dbt-travel] repository.  Each consumer keeps
-ingestion, profiles, orchestration and warehouse settings.  Consumer and shared-package
-versions are independent; committed package metadata records the reviewed combination.
+Models and SQL tests are owned by the public [demo-dbt-travel] repository.  Each consumer keeps
+ingestion, profiles, orchestration and warehouse settings.  Consumer and shared-package versions are
+independent; committed package metadata records the reviewed combination.
 
 `dbt/packages.yml` pins v0.1.5 to immutable Git commit `e8aaaa1b13e1b6f54c65e890a96c2577401cd3a2`.
 Commit `dbt/package-lock.yml`; never replace the revision with a branch name.  `make install`
@@ -61,7 +60,7 @@ files; avoid broad Git cleanup.
 
 The analytics schema and `stg_weather`, `fct_weather_risk` and `mart_airport_day` relations retain
 their columns, grain and fixture results.  Consumers must not override the shared fact model's
-incremental materialization. The shared package owns all reusable SQL; consumers have no local
+incremental materialization.  The shared package owns all reusable SQL; consumers have no local
 model or test copies and do not depend on a sibling checkout path.
 
 [demo-dbt-travel]: https://github.com/Dagitali/demo-dbt-travel
