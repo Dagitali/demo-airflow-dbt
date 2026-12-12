@@ -64,7 +64,7 @@ uv run --no-sync travel-demo backfill --date 2026-11-28 --end 2026-11-29 --fixtu
 uv run --no-sync travel-demo build --date 2026-11-29         # recover failed dbt step
 ```
 
-Serialize all writers. Fixtures replace live data for the same date: use separate
+Cooperating CLI and scheduler writers use a warehouse-scoped lock. Fixtures replace live data for the same date: use separate
 `TRAVEL_WAREHOUSE` paths when comparing them. Audits append on successful replays;
 fact counts remain stable. Tests use temporary warehouses and include actual dbt
 builds, corrections, deletion reconciliation, failures and multi-day preservation.
