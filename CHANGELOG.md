@@ -15,6 +15,9 @@ No additional changes recorded.
 
 ## [0.2.0] - 2026-12-12
 
+- Correct GitHub TOC anchor validation with an immutable Popo fix while retaining
+  missing-anchor rejection, read-only checks and reviewed documentation hashes.
+
 - Add checksum-verified, source-preserving offline replay and legacy audit export.
 - Expose stage/replay CLI commands, raw-only recovery and portable manifests.
 - Serialize warehouse operations across CLI and schedulers with bounded waits.
