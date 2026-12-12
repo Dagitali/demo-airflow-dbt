@@ -48,9 +48,9 @@ Current procedures describe this checkout; [verification history] and
 ## Documentation Ownership
 
 Keep one maintained explanation for each procedure and link to it from entry points.
-The [Documentation synchronization] identifies
-executable sources to check when behavior changes. Historical records retain their original
-scope and evidence limits; they are not an installation guide or a live hosted-settings audit.
+The [Documentation synchronization] section identifies the executable sources to check when
+behavior changes. Historical records retain their original scope and evidence limits; they are
+not an installation guide or a live hosted-settings audit.
 
 [architecture]: ../ARCHITECTURE.md
 [workflow map]: ../CI-CD-WORKFLOWS.md

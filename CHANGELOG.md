@@ -25,6 +25,7 @@ Maintainer Notes
 ## Unreleased
 
 - Align Markdown overviews, reference-link names/order and documentation ownership with Popo.
+- Link agent and contribution templates to canonical contributor, support and testing guides.
 - Add reusable architecture, workflow, support, validation and release-record guides.
 - Correct stale replay, shared SQL ownership and readiness dependency guidance.
 

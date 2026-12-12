@@ -20,5 +20,8 @@ Maintainer Notes
 
 ## Reproduction
 
-Include the revision, Python version, command and redacted error. Use synthetic
-fixtures. Report security issues privately as described in SECURITY.md.
+Include the revision, Python version, command and redacted error. Use synthetic fixtures.
+See the [support guide] for reproduction details and the [security policy] for private reporting.
+
+[security policy]: ../../SECURITY.md
+[support guide]: ../../SUPPORT.md
