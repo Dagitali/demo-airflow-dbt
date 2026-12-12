@@ -1,5 +1,14 @@
 # Changelog
 
+- [Unreleased](#unreleased)
+- [\[0.2.0\] - 2026-12-12](#020---2026-12-12)
+- [\[0.1.6\] - 2026-12-09](#016---2026-12-09)
+- [\[0.1.5\] - 2026-12-09](#015---2026-12-09)
+  - [Fixed](#fixed)
+  - [Dependency and CI Hardening](#dependency-and-ci-hardening)
+  - [Release Preparation](#release-preparation)
+- [0.1.4 and Earlier](#014-and-earlier)
+
 ## Unreleased
 
 No additional changes recorded.
@@ -26,23 +35,23 @@ No additional changes recorded.
 
 ### Fixed
 
-- Restore DuckDB 2.0.1 compatibility in replay, correction and recovery tests
-  using connection execute/fetch instead of the removed relation fetchone API.
+- Restore DuckDB 2.0.1 compatibility in replay, correction and recovery tests using connection
+  execute/fetch instead of the removed relation fetchone API.
 
 ### Dependency and CI Hardening
 
 - Adopt the verified Popo v0.24.6 commit and require markdown-it-py >=4.3.0,<5.
 - Pin the pre-commit hook revision and CI uv version explicitly.
-- Validate dependency origins and artifact hashes before installation and in
-  ordinary quality gates, with negative and legitimate-control regressions.
-- Audit every locked registry version in an isolated, locked tool environment;
-  retain advisory reports and fail on findings or lookup errors.
+- Validate dependency origins and artifact hashes before installation and in ordinary quality gates,
+  with negative and legitimate-control regressions.
+- Audit every locked registry version in an isolated, locked tool environment; retain advisory
+  reports and fail on findings or lookup errors.
 - Keep shared policy, tests and dependency documentation aligned across demos.
 
 ### Release Preparation
 
-- Align Python distribution metadata, the local project lock entry and dbt
-  project metadata at 0.1.5; previous tagged metadata still reported 0.1.0/1.0.0.
+- Align Python distribution metadata, the local project lock entry and dbt project metadata at
+  0.1.5; previous tagged metadata still reported 0.1.0/1.0.0.
 - Add a review-only release record and the GitFlow release integration procedure.
 - Preserve CLI commands, warehouse/data contracts, models and risk interpretation.
 
@@ -51,20 +60,16 @@ See [release preparation](docs/releases/v0.1.5.md).
 
 ## 0.1.4 and Earlier
 
-These notes were already present in the v0.1.4 tag. They are retained as the
-historical baseline and are not newly introduced by 0.1.5.
+These notes were already present in the v0.1.4 tag.  They are retained as the historical baseline
+and are not newly introduced by 0.1.5.
 
 - Reject stale locks and keep validation commands free of environment syncing.
-- Serialize checks before smoke, honor alternate hook environments, and parse
-  Markdown headings without interpreting link destinations as title text.
-
+- Serialize checks before smoke, honor alternate hook environments, and parse Markdown headings
+  without interpreting link destinations as title text.
 - Align Make architecture, target help and per-target PHONY declarations with Popo.
-
 - Validate source shapes, CLI failures, ordinary Git hooks and heading case.
 - Separate unit/integration tests and record public-release blockers.
-
 - Standardize Markdown headings on Title Case across repository documentation.
-
 - Add an MIT license and public contributor/security documentation.
 - Document GitFlow review routing and source-checkout support boundaries.
 - Refresh hosted CI evidence without changing historical local test records.
