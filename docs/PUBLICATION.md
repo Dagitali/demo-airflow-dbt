@@ -51,7 +51,7 @@ not regenerate hashes to suppress unexplained drift.
 
 Use the canonical [environment and hook instructions].
 Select the same environment during setup and hook installation; validation must use installed
-tools without implicit synchronization. [Testing] explains gate selection.
+tools without implicit synchronization. [testing guide] explains gate selection.
 
 ## Maintainer Checklist
 
@@ -64,7 +64,7 @@ tools without implicit synchronization. [Testing] explains gate selection.
 
 The 2026-12-02 hosted audit recorded private-plan protection/reporting restrictions.  Recheck those
 settings at publication.  Proposed settings remain reviewable in `config/branch-protection.json`;
-the file does not establish hosted enforcement.  See [security] for the reporting boundary and
+the file does not establish hosted enforcement.  See [security policy] for the reporting boundary and
 [verification history] for dated evidence.
 
 This is a source-checkout demo.  Distribution publishing and automated deployment are intentionally
@@ -75,7 +75,7 @@ outside its quality/release contract.
 Start `release/MAJOR.MINOR.PATCH` from the reviewed develop baseline and open a release PR into
 main. Keep release-branch changes limited to approved fixes, version consistency, final
 changelog/release notes and evidence. Use the [release archive] and
-[release template] for candidate-specific scope. Features belong in reviewed
+[release notes template] for candidate-specific scope. Features belong in reviewed
 feature PRs into develop.
 
 Prepare versioned notes in final release form, with an explicit date, upgrade instructions and
@@ -89,8 +89,8 @@ synchronize the approved release changes back into develop through a reviewed PR
 GitFlow release or create a tag while the candidate is awaiting review.
 
 [environment and hook instructions]: ../CONTRIBUTING.md#locked-validation-and-alternate-environments
-[security]: ../SECURITY.md
-[Testing]: TESTING.md
+[security policy]: ../SECURITY.md
+[testing guide]: TESTING.md
 [verification history]: VERIFICATION.md
 [release archive]: releases/README.md
-[release template]: releases/TEMPLATE.md
+[release notes template]: releases/TEMPLATE.md

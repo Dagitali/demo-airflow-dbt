@@ -39,19 +39,18 @@ in a PR.
 
 ## Python and Documentation
 
-Use single quotes, 88-character Python lines and NumPy-style public docstrings
-with 79-character documentation lines. Describe parameters, return values,
-exceptions, UTC dates, units and side effects. Keep runtime metadata in
-`pyproject.toml`. Keep README commands synchronized with Make and CI.
-Shared contracts must match the sibling demos; orchestration details may differ.
-Record user-visible changes in CHANGELOG.md and verification with dated evidence.
+Use single quotes, 88-character Python lines and NumPy-style public docstrings with 79-character
+documentation lines.  Describe parameters, return values, exceptions, UTC dates, units and side
+effects.  Keep runtime metadata in `pyproject.toml`.  Keep README commands synchronized with Make
+and CI.  Shared contracts must match the sibling demos; orchestration details may differ.  Record
+user-visible changes in CHANGELOG.md and verification with dated evidence.
 
 ## Data Interpretation
 
 The weather risk metric is a transparent exposure heuristic, not actual delays, a prediction or
 corporate expense data.  Fixtures are explicitly synthetic weather.  Preserve nulls, unit
 validation, atomic raw partition replacement and dbt tests.  See
-[architecture] and [sources].
+[scenario walkthrough] and [source evaluation].
 
 ## Local Guardrails
 
@@ -86,7 +85,7 @@ outside fenced examples.
 ## Make Architecture
 
 The root Makefile follows Popo's variable/include/project-target layout.  Shared rules live under
-[.make].  Put `.PHONY: name` directly above each phony target, add a `##` help
+[Make guide].  Put `.PHONY: name` directly above each phony target, add a `##` help
 description, and use overridable command/path variables.  Keep project orchestration in the root and
 generic rules in includes.  `make` runs the ordinary quality gate; `make help` lists targets.
 `make lint` checks both Ruff lint and formatting, as in Popo.  Setup/hook installation are explicit.
@@ -122,21 +121,27 @@ Use a file-overview HTML comment naming the file, project/path, purpose and main
 Keep issue-template YAML frontmatter first. Use a contents list for guides with subsections and
 Title Case at every heading level, preserving product names, acronyms and code identifiers.
 Use reference-style links for document paths and URLs; keep fragment-only contents links inline.
-Sort reference definitions by destination. Prefer generic procedures with explicit configurable
-inputs; keep scenario-specific units, fixtures and interpretation in the scenario guides.
+Keep reference-link definitions together at the bottom of each document. Sort them
+lexicographically by destination URL or path exactly as written (case-sensitive), then by label
+as a tie-breaker. Preserve destination casing, fragments and encoding. For equivalent guides,
+reuse the reference labels from the corresponding Popo document, including their capitalization;
+keep scenario-specific labels when no equivalent exists. Do not duplicate definitions that differ
+only by label case. Prefer generic procedures with explicit configurable inputs; keep
+scenario-specific units, fixtures and interpretation in the scenario guides.
 Do not copy Popo’s package-publication, platform-support or governance promises into this demo.
+Use the [documentation index] to find the canonical guide for a task.
 
 ## Documentation Synchronization
 
 | Claim | Source of Truth | Guides to Review |
 | --- | --- | --- |
-| Python support, dependencies and version | `pyproject.toml`, `uv.lock` | README, dependency policy and release notes |
-| Commands, environments and hooks | `Makefile`, `.make/`, hook installer | This guide, testing guide and Make guide |
-| Acquisition, partitions, locks and replay | `src/travel_demo/`, tests | Architecture, scenario, sources and replay guides |
-| Shared SQL ownership and immutable source | `dbt/packages.yml`, dbt lock and `config/dbt-package.json` | Shared dbt guide and release notes |
-| CI triggers, permissions and checks | `.github/workflows/`, bootstrap script | Workflow map, publication and dependency policies |
-| Release scope and evidence | Reviewed diff, metadata, tags and dated execution records | Changelog and release archive |
-| Hosted protections and reporting | Live settings and maintainer-confirmed contact | Security and readiness guides |
+| Python support, dependencies and version | `pyproject.toml`, `uv.lock` | [README], [dependency policy] and [release archive] |
+| Commands, environments and hooks | `Makefile`, `.make/`, hook installer | This guide, [testing guide] and [Make guide] |
+| Acquisition, partitions, locks and replay | `src/travel_demo/`, tests | [architecture], [scenario walkthrough], [source evaluation] and [archive replay] |
+| Shared SQL ownership and immutable source | `dbt/packages.yml`, dbt lock and `config/dbt-package.json` | [shared dbt setup] and [release archive] |
+| CI triggers, permissions and checks | `.github/workflows/`, bootstrap script | [workflow map], [release policy] and [dependency policy] |
+| Release scope and evidence | Reviewed diff, metadata, tags and dated execution records | [changelog] and [release archive] |
+| Hosted protections and reporting | Live settings and maintainer-confirmed contact | [security policy] and [readiness guide] |
 
 Search references when behavior changes and update the smallest set of maintained guides.
 Link to canonical explanations instead of copying procedures into release records or agent
@@ -145,7 +150,19 @@ files describe intended automation, not proof of hosted configuration. Documenta
 not authorize changes to implementation, permissions, publication or repository settings.
 Run `make docs-check` and review accuracy, external links and private content separately.
 
-[.make]: .make/README.md
-[architecture]: docs/ARCHITECTURE.md
+[Make guide]: .make/README.md
+[architecture]: ARCHITECTURE.md
+[changelog]: CHANGELOG.md
+[workflow map]: CI-CD-WORKFLOWS.md
+[README]: README.md
+[security policy]: SECURITY.md
+[scenario walkthrough]: docs/ARCHITECTURE.md
 [dependency policy]: docs/DEPENDENCIES.md
-[sources]: docs/SOURCES.md
+[release policy]: docs/PUBLICATION.md
+[readiness guide]: docs/READINESS.md
+[documentation index]: docs/README.md
+[archive replay]: docs/REPLAY.md
+[shared dbt setup]: docs/SHARED_DBT.md
+[source evaluation]: docs/SOURCES.md
+[testing guide]: docs/TESTING.md
+[release archive]: docs/releases/README.md

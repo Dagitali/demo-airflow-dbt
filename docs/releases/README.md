@@ -14,8 +14,8 @@ Maintainer Notes
 # Release Notes Archive
 
 Release-aligned records preserve scope, compatibility and evidence for specific revisions.
-Use the [changelog] for concise history, [publication policy]
-for release routing and the [template] for new records.
+Use the [changelog] for concise history, [release policy]
+for release routing and the [release notes template] for new records.
 
 - [0.2 Series](#02-series)
 - [0.1 Series](#01-series)
@@ -66,8 +66,8 @@ consistent with the reviewed record. Changes after a prepared candidate belong i
 until the next candidate scope is agreed.
 
 [changelog]: ../../CHANGELOG.md
-[publication policy]: ../PUBLICATION.md
-[template]: TEMPLATE.md
+[release policy]: ../PUBLICATION.md
+[release notes template]: TEMPLATE.md
 [v0.0.0]: v0.0.0.md
 [v0.1.0]: v0.1.0.md
 [v0.1.1]: v0.1.1.md

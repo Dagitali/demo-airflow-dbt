@@ -91,25 +91,25 @@ dbt builds, corrections, deletion reconciliation, failures and multi-day preserv
 
 ## Standards and Further Reading
 
-Use the [documentation index] for maintained user and contributor guides.
+Use the [Documentation index] for maintained user and contributor guides.
 [Architecture] explains reusable component ownership; the
 [scenario walkthrough] and [source evaluation] explain
-weather units and metric interpretation. [Shared dbt setup] and
+weather units and metric interpretation. [shared dbt setup] and
 [archive replay] cover package ownership and recovery.
 
-See [release records] for version-specific scope and upgrades.
+See [release archive] for version-specific scope and upgrades.
 After pulling changes, run `make install` before `make check`: Git does not install ignored
 generated dependencies. Current package pins belong in committed metadata, not copied setup policy.
 
 ## Contributing and License
 
-See [contributing], [security], [changelog] and the
-[MIT license].
+See [contributing guide], [security policy], [changelog] and the
+[MIT License].
 
 ## Quality and Shared Contracts
 
 Run `make check-pre-push` for the complete offline gate.  See
-[publication and parity policy].
+[release policy].
 
 ## Example Data Flow
 
@@ -127,14 +127,14 @@ day and `make backfill` demonstrates two.
 
 [Architecture]: ARCHITECTURE.md
 [changelog]: CHANGELOG.md
-[contributing]: CONTRIBUTING.md
-[MIT license]: LICENSE
-[security]: SECURITY.md
+[contributing guide]: CONTRIBUTING.md
+[MIT License]: LICENSE
+[security policy]: SECURITY.md
 [scenario walkthrough]: docs/ARCHITECTURE.md
-[publication and parity policy]: docs/PUBLICATION.md
-[documentation index]: docs/README.md
+[release policy]: docs/PUBLICATION.md
+[Documentation index]: docs/README.md
 [archive replay]: docs/REPLAY.md
 [shared dbt setup]: docs/SHARED_DBT.md
 [source evaluation]: docs/SOURCES.md
-[release records]: docs/releases/README.md
+[release archive]: docs/releases/README.md
 [uv]: https://docs.astral.sh/uv/

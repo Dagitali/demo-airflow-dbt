@@ -33,7 +33,7 @@ contract and interview demonstration; this guide describes component ownership.
 | Contributor automation | `Makefile`, `.make/`, `scripts/` | Explicit setup and reproducible validation |
 
 The consumer owns Python ingestion and Airflow integration. Shared SQL comes from the
-[dbt package]; generated package files are not editable consumer sources.
+[shared dbt setup]; generated package files are not editable consumer sources.
 Public APIs are acquisition adapters, not warehouse dependencies. Fixtures provide an explicit
 offline input mode. Adding a different source requires implementation and contract review;
 this separation does not imply a configurable plugin interface.
@@ -43,7 +43,7 @@ this separation does not imply a configurable plugin interface.
 Stage immutable inputs before opening the warehouse. Validate the selected partition before
 mutation, then hold a warehouse-scoped lock across raw replacement and dbt execution. Raw data
 and its successful-load audit commit together. dbt uses its own transaction, so a failed build
-requires a retry for the same date. [Replay] documents portable manifests,
+requires a retry for the same date. [archive replay] documents portable manifests,
 raw-only recovery, checksums and locking boundaries.
 
 ## Design Boundaries
@@ -55,5 +55,5 @@ production deployment. Preserve these boundaries when reusing the architecture f
 analytics scenario; source-specific units, grain and metrics require their own validation.
 
 [scenario walkthrough]: docs/ARCHITECTURE.md
-[Replay]: docs/REPLAY.md
-[dbt package]: docs/SHARED_DBT.md
+[archive replay]: docs/REPLAY.md
+[shared dbt setup]: docs/SHARED_DBT.md

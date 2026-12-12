@@ -82,7 +82,7 @@ their execution date, including the old bundle transport; current setup and owne
 ## Historical Execution Snapshots
 
 This file contains dated execution snapshots.  Earlier test counts and branch references are
-historical; use [publication policy] for current commands and review routing.
+historical; use [publication policy][release policy] for current commands and review routing.
 
 
 Executed on macOS Apple Silicon with Python 3.13.15.  Each project has its own virtual environment
@@ -235,6 +235,6 @@ Fresh-clone and hosted results are recorded in the feature PRs.  All changes rem
 review into develop; no merge, tag or publication follows from these local results.  The shared
 bundle pins its exact review commit; review the upstream shared-package PR before its consumers.
 
-[publication policy]: PUBLICATION.md
+[release policy]: PUBLICATION.md
 [shared dbt setup]: SHARED_DBT.md
 [testing guide]: TESTING.md

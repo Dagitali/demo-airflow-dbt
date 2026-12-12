@@ -16,7 +16,7 @@ Maintainer Notes
 Copy this structure to `vMAJOR.MINOR.PATCH.md` after agreeing the candidate scope. Replace all
 placeholders and record only verified facts. Use an explicit preparation date/status for an
 untagged candidate; final-form prose does not create a tag or publication. Follow the
-[publication policy] for review and authorization.
+[release policy] for review and authorization.
 
 - [Highlights](#highlights)
 - [Change Scope](#change-scope)
@@ -67,4 +67,4 @@ tagging and publication remain separately authorized operations.
 
 Record material limits and reviewed follow-up work without promising unimplemented features.
 
-[publication policy]: ../PUBLICATION.md
+[release policy]: ../PUBLICATION.md

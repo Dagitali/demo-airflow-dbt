@@ -24,15 +24,14 @@ Maintainer Notes
 
 ## Unreleased
 
-- Align Markdown overviews, reference links and documentation ownership with Popo.
+- Align Markdown overviews, reference-link names/order and documentation ownership with Popo.
 - Add reusable architecture, workflow, support, validation and release-record guides.
 - Correct stale replay, shared SQL ownership and readiness dependency guidance.
 
 ## [0.2.0] - 2026-12-12
 
-- Correct GitHub TOC anchor validation with an immutable Popo fix while retaining
-  missing-anchor rejection, read-only checks and reviewed documentation hashes.
-
+- Correct GitHub TOC anchor validation with an immutable Popo fix while retaining missing-anchor
+  rejection, read-only checks and reviewed documentation hashes.
 - Add checksum-verified, source-preserving offline replay and legacy audit export.
 - Expose stage/replay CLI commands, raw-only recovery and portable manifests.
 - Serialize warehouse operations across CLI and schedulers with bounded waits.
@@ -73,14 +72,14 @@ Maintainer Notes
 - Add a review-only release record and the GitFlow release integration procedure.
 - Preserve CLI commands, warehouse/data contracts, models and risk interpretation.
 
-This entry describes a prepared candidate, not an existing tag or publication.
-See [release preparation].
+This entry describes a prepared candidate, not an existing tag or publication.  See
+[release preparation].
 
 ## 0.1.4 and Earlier
 
 These notes were already present in the v0.1.4 tag.  They are retained as the historical baseline
 and are not newly introduced by 0.1.5.  See the
-[historical tag records] for version-specific scope
+[historical tag records][reading guide] for version-specific scope
 and original tag/metadata evidence.
 
 - Reject stale locks and keep validation commands free of environment syncing.
@@ -96,5 +95,5 @@ and original tag/metadata evidence.
 - Add pinned local guardrails and typed NumPy ingestion contracts.
 - Enforce offline CI, dependency updates and shared contract drift checks.
 
-[historical tag records]: docs/releases/README.md#reading-the-records
+[reading guide]: docs/releases/README.md#reading-the-records
 [release preparation]: docs/releases/v0.1.5.md

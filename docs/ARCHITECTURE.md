@@ -13,7 +13,7 @@ Maintainer Notes
 
 # Scenario Architecture and Interview Walkthrough
 
-See [component ownership] for the reusable layer boundaries.
+See [architecture] for the reusable layer boundaries.
 
 `NWS / synthetic fixture -> immutable content-addressed JSON -> validated raw.weather`
 `-> dbt stg_weather -> incremental fct_weather_risk -> mart_airport_day`
@@ -78,10 +78,10 @@ installed baseline.
 
 ## Shared Transformations
 
-Models and SQL tests now come from the pinned [shared package].  The consumer owns
+Models and SQL tests now come from the pinned [shared dbt setup].  The consumer owns
 its profile and orchestration rather than editable SQL copies.
 
 [Make guide]: ../.make/README.md
-[component ownership]: ../ARCHITECTURE.md
+[architecture]: ../ARCHITECTURE.md
 [archive replay]: REPLAY.md
-[shared package]: SHARED_DBT.md
+[shared dbt setup]: SHARED_DBT.md

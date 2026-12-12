@@ -16,7 +16,7 @@ Maintainer Notes
 - [Current Validation Contract](#current-validation-contract)
 - [Review and Publication](#review-and-publication)
 - [Hosted Settings to Confirm](#hosted-settings-to-confirm)
-- [Released Tooling Baseline](#released-tooling-baseline)
+- [Reviewed Tooling Baseline](#reviewed-tooling-baseline)
 
 ## Current Validation Contract
 
@@ -41,8 +41,8 @@ feature work.  Integrate approved develop changes into main through a separately
 process.  No document authorizes automatic merging, visibility changes, repository-rule changes,
 tags or package publishing.
 
-See [publication policy] for the maintainer checklist and
-[dated verification] for execution evidence.  Historical branch names and test
+See [release policy] for the maintainer checklist and
+[verification history] for execution evidence.  Historical branch names and test
 counts describe their dated snapshots, not current routing.
 
 ## Hosted Settings to Confirm
@@ -53,7 +53,7 @@ publication, confirm plan support, required checks, review rules, reporting avai
 monitored private reporting contact.  No such settings are changed by this validation-only feature
 pass.
 
-## Released Tooling Baseline
+## Reviewed Tooling Baseline
 
 Read [dependency policy] and the committed metadata for the current reviewed
 baseline. The declared Popo source may include an immutable review commit after a release;
@@ -61,5 +61,5 @@ review that upstream change before integration rather than assuming a version la
 compatibility. Make-source provenance is independently recorded in `.make/upstream.json`.
 
 [dependency policy]: DEPENDENCIES.md
-[publication policy]: PUBLICATION.md
-[dated verification]: VERIFICATION.md
+[release policy]: PUBLICATION.md
+[verification history]: VERIFICATION.md

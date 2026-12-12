@@ -14,7 +14,7 @@ Maintainer Notes
 # Testing and Verification
 
 Use explicit setup before validation. Commands run from the repository root with the selected
-locked environment. See [contributing] for hook installation and alternate
+locked environment. See [contributing guide] for hook installation and alternate
 environments; ordinary checks do not synchronize dependencies or install the shared dbt package.
 
 - [Validation Layers](#validation-layers)
@@ -41,8 +41,8 @@ feedback; complete the normal commit and pre-push hooks before requesting integr
 
 Record the date, exact revision, environment, commands, outcomes and material limitations.
 Distinguish local execution from hosted runs and link to the relevant PR or workflow evidence.
-Use the [release template] for a release-specific record and preserve
-[historical verification]. Avoid putting mutable current status into generic
+Use the [release notes template] for a release-specific record and preserve
+[verification history]. Avoid putting mutable current status into generic
 procedures. Test counts, advisory results and hosted settings are observations of a revision and
 time, not permanent guarantees. Never transfer current test results to historical tags.
 
@@ -55,7 +55,7 @@ in [publication policy]. Fixture success does not verify live API
 availability, production readiness or hosted branch protections.
 
 [workflow map]: ../CI-CD-WORKFLOWS.md
-[contributing]: ../CONTRIBUTING.md
+[contributing guide]: ../CONTRIBUTING.md
 [publication policy]: PUBLICATION.md#shared-contracts
-[historical verification]: VERIFICATION.md
-[release template]: releases/TEMPLATE.md
+[verification history]: VERIFICATION.md
+[release notes template]: releases/TEMPLATE.md

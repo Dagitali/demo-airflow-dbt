@@ -26,7 +26,7 @@ inbox.
 
 Reports should identify affected revisions, impact and reproduction with synthetic inputs.  Keep
 secrets and personal records out of source and logs.  See
-[publication requirements] for hosted settings blockers.
+[release policy] for hosted settings blockers.
 
-[publication requirements]: docs/PUBLICATION.md
+[release policy]: docs/PUBLICATION.md
 [djrlj694]: https://github.com/djrlj694

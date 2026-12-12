@@ -23,13 +23,12 @@ Maintainer Notes
 
 Popo uses the immutable Markdown-anchor fix from
 [Popo PR #18] at commit
-`5c6af66b0c02bba310f004cae5016c9478702037`, based on v0.24.6. This review commit
-preserves GitHub heading separators; review the upstream fix before release integration.
-The adopted Make includes retain their original released provenance in `.make/upstream.json`.
-markdown-it-py requires >=4.3.0,<5.  Runtime and development packages,
-including the isolated pip-audit 2.10.1 tool group, resolve through uv.lock.  Registry artifacts
-carry SHA-256 hashes.  The pre-commit-hooks v6.0.0 revision is pinned to its full commit; CI pins
-remote actions and uv 0.13.13 explicitly.
+`5c6af66b0c02bba310f004cae5016c9478702037`, based on v0.24.6.  This review commit preserves GitHub
+heading separators; review the upstream fix before release integration.  The adopted Make includes
+retain their original released provenance in `.make/upstream.json`. markdown-it-py requires
+>=4.3.0,<5.  Runtime and development packages, including the isolated pip-audit 2.10.1 tool group,
+resolve through uv.lock.  Registry artifacts carry SHA-256 hashes.  The pre-commit-hooks v6.0.0
+revision is pinned to its full commit; CI pins remote actions and uv 0.13.13 explicitly.
 
 ## Offline Source Checks
 

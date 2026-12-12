@@ -35,7 +35,7 @@ failure behavior, and inspect workflow YAML for exact filters, permissions and r
 
 ## Local and Hosted Parity
 
-[Contributor commands] provide the common entry points. `make check-pre-push`
+[contributing guide] provide the common entry points. `make check-pre-push`
 orders the complete offline gate before the fixture DAG, including with parallel Make.
 CI separates policy from the remaining checks to avoid repeating the full profile. Consult the
 [testing guide] when selecting a focused local check or recording evidence.
@@ -44,13 +44,13 @@ A successful workflow is evidence for its revision; review the candidate's curre
 ## Release Boundary
 
 These workflows validate source checkouts. They do not publish distributions, deploy services,
-create tags or change repository visibility. [Publication policy] owns
+create tags or change repository visibility. [release policy] owns
 GitFlow routing and the maintainer checklist. Hosted required checks and security-reporting
 settings must be verified separately before public visibility.
 
 [CI]: .github/workflows/ci.yml
 [Dependency Audit]: .github/workflows/dependencies.yml
-[Contributor commands]: CONTRIBUTING.md
+[contributing guide]: CONTRIBUTING.md
 [dependency policy]: docs/DEPENDENCIES.md
-[Publication policy]: docs/PUBLICATION.md
+[release policy]: docs/PUBLICATION.md
 [testing guide]: docs/TESTING.md

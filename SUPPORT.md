@@ -22,7 +22,7 @@ sensitive vulnerabilities; do not put credentials or private records in issues.
 
 ## Before Reporting
 
-Read the [documentation index] and [release notes].
+Read the [documentation index] and [release archive].
 After pulling dependency changes, run `make install` before validation: a Git pull does not
 install generated dbt packages. Check the [testing guide] for gate selection.
 
@@ -38,4 +38,4 @@ provides a starting point; access to private repository issues follows repositor
 [security policy]: SECURITY.md
 [documentation index]: docs/README.md
 [testing guide]: docs/TESTING.md
-[release notes]: docs/releases/README.md
+[release archive]: docs/releases/README.md
