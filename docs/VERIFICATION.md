@@ -17,6 +17,7 @@ These dated snapshots preserve evidence for particular revisions.  They do not e
 checkout’s test counts, dependency baseline or hosted settings.  Use the [testing guide] for
 maintained validation procedures.
 
+- [Release Readiness Finalization — 2026-12-12](#release-readiness-finalization--2026-12-12)
 - [Release 0.2.0 Verification](#release-020-verification)
 - [Shared dbt Git Package Verification](#shared-dbt-git-package-verification)
 - [Historical Execution Snapshots](#historical-execution-snapshots)
@@ -28,6 +29,36 @@ maintained validation procedures.
 - [Validation Consistency Pass — 2026-12-03](#validation-consistency-pass--2026-12-03)
 - [CI and Dependency Repair — 2026-12-09](#ci-and-dependency-repair--2026-12-09)
 - [Shared dbt, Locking and Replay — 2026-12-09](#shared-dbt-locking-and-replay--2026-12-09)
+
+## Release Readiness Finalization — 2026-12-12
+
+The starting release revision `2afa57bc4aadb95441710a4678b092023300039b` is clean and synchronized
+with GitHub. Python metadata, the local lock entry and the dbt wrapper agree on 0.2.0, and every
+committed shared-contract hash matches its recorded bytes. The five hosted checks for that exact
+revision passed: [release branch CI], [release PR CI] and [release dependency audit]. The local
+pre-push gate, including 106 tests and the actual Airflow fixture DAG, also passed for that revision.
+
+GitHub reports this repository as public. With explicit maintainer authorization, private
+vulnerability reporting was enabled and the committed branch-protection proposal was applied to
+main and develop. Subsequent API reads verified reporting enabled and both branches protected,
+with strict local-pipeline/bootstrap checks, PRs, conversation resolution and admin enforcement;
+force pushes and deletion are disabled. The proposal requires zero formal approvals under the
+sole-maintainer policy. This is not an automatic-merge authorization or an independent PR approval.
+No test advisory was submitted; notification delivery and human monitoring were not measured.
+
+The final documentation pass moves the shipped documentation changes into the 0.2.0 changelog,
+corrects obsolete private-repository assumptions, adds compatibility and rollback guidance, and
+records the intentional immutable Popo tooling snapshot. Upstream PR #18 remains open and no newer
+released tag containing its fix was available at this observation. Python/SQL behavior, dependency
+pins, Make includes and runtime hashes remain unchanged. Unlike the initial preparation snapshot
+below, the accumulated Airflow-only documentation and related hashes now differ from sibling
+consumers; full cross-consumer parity still reports those intentional differences.
+
+These observations precede the final documentation commit. Validation for its eventual head is
+tracked in [release review]; do not assign the baseline results above to an untested later commit.
+PR review, an authorized main integration, successful main checks and separately authorized tagging
+or publication remain release operations. No PR was merged and no tag, release or visibility change
+was made in this finalization. Earlier dated snapshots below retain their original evidence limits.
 
 ## Release 0.2.0 Verification
 
@@ -238,3 +269,7 @@ bundle pins its exact review commit; review the upstream shared-package PR befor
 [release policy]: PUBLICATION.md
 [shared dbt setup]: SHARED_DBT.md
 [testing guide]: TESTING.md
+[release branch CI]: https://github.com/Dagitali/demo-airflow-dbt/actions/runs/48989533386
+[release dependency audit]: https://github.com/Dagitali/demo-airflow-dbt/actions/runs/48989537296
+[release PR CI]: https://github.com/Dagitali/demo-airflow-dbt/actions/runs/48989537322
+[release review]: https://github.com/Dagitali/demo-airflow-dbt/pull/20

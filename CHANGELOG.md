@@ -24,13 +24,15 @@ Maintainer Notes
 
 ## Unreleased
 
+No additional changes recorded.
+
+## [0.2.0] - 2026-12-12
+
 - Align Markdown overviews, reference-link names/order and documentation ownership with Popo.
 - Link agent and contribution templates to canonical contributor, support and testing guides.
 - Add reusable architecture, workflow, support, validation and release-record guides.
 - Correct stale replay, shared SQL ownership and readiness dependency guidance.
-
-## [0.2.0] - 2026-12-12
-
+- Document verified public reporting/protections, the tooling snapshot and rollback procedures.
 - Correct GitHub TOC anchor validation with an immutable Popo fix while retaining missing-anchor
   rejection, read-only checks and reviewed documentation hashes.
 - Add checksum-verified, source-preserving offline replay and legacy audit export.

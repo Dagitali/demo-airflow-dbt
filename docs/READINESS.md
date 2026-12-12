@@ -46,11 +46,16 @@ Historical branch names and test counts describe their dated snapshots, not curr
 
 ## Hosted Settings to Confirm
 
-The 2026-12-02 audit recorded HTTP 403 for private branch protection and HTTP 404 for private
-vulnerability reporting.  These historical results are not a live settings guarantee.  Before
-publication, confirm plan support, required checks, review rules, reporting availability and a
-monitored private reporting contact.  No such settings are changed by this validation-only feature
-pass.
+The repository is public. On 2026-12-12, private vulnerability reporting was enabled and the
+committed protection proposal was applied and verified for main and develop. The policy requires
+pull requests, up-to-date local-pipeline/bootstrap checks and resolved conversations, including
+for administrators. It blocks force pushes and branch deletion. Zero formal approving reviews
+are required under the current sole-maintainer policy; this does not authorize automatic merging.
+
+See [verification history] for the dated API observations. Reconfirm hosted settings before a
+release; committed JSON alone does not enforce them. Maintainers must review private advisory
+reports and configure their own notification delivery as described in the [security policy].
+The private-plan restrictions observed on 2026-12-02 remain historical evidence.
 
 ## Reviewed Tooling Baseline
 
@@ -59,6 +64,7 @@ Popo source may include an immutable review commit after a release; review that 
 before integration rather than assuming a version label proves compatibility.  Make-source
 provenance is independently recorded in `.make/upstream.json`.
 
+[security policy]: ../SECURITY.md
 [dependency policy]: DEPENDENCIES.md
 [release policy]: PUBLICATION.md
 [verification history]: VERIFICATION.md

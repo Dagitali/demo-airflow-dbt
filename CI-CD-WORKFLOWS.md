@@ -46,7 +46,7 @@ review the candidate's current results.
 These workflows validate source checkouts.  They do not publish distributions, deploy services,
 create tags or change repository visibility.  [release policy] owns GitFlow routing and the
 maintainer checklist.  Hosted required checks and security-reporting settings must be verified
-separately before public visibility.
+separately before each release.
 
 [CI]: .github/workflows/ci.yml
 [Dependency Audit]: .github/workflows/dependencies.yml

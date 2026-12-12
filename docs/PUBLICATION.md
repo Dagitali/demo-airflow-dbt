@@ -58,14 +58,20 @@ hook installation; validation must use installed tools without implicit synchron
 - Review feature PRs into develop, then review release integration into main.
 - Confirm license, current default-branch docs and relevant hosted CI results.
 - Verify supported branch protections, required checks and review rules.
-- Verify private vulnerability reporting and a monitored reporting contact.
+- Verify private vulnerability reporting and maintainer notification delivery.
 - Review tracked content and history for unintended private material.
 - Change visibility only after explicit approval; no Make target publishes.
 
-The 2026-12-02 hosted audit recorded private-plan protection/reporting restrictions.  Recheck those
-settings at publication.  Proposed settings remain reviewable in `config/branch-protection.json`;
-the file does not establish hosted enforcement.  See [security policy] for the reporting boundary
-and [verification history] for dated evidence.
+The repository is public. `config/branch-protection.json` defines the intended main/develop
+protection policy: pull requests, up-to-date local-pipeline/bootstrap checks, resolved conversations
+and administrator enforcement, with force pushes and deletion disabled. It requires zero formal
+approving reviews under the sole-maintainer policy; maintainer review and explicit authorization
+still govern integration. A PR author cannot supply their own independent approval.
+
+This proposal was applied and verified through GitHub on 2026-12-12, alongside private vulnerability
+reporting. Recheck the live settings before release; JSON alone does not prove hosted enforcement.
+The private-plan restrictions observed on 2026-12-02 are historical. See [security policy] for the
+reporting route and notification responsibilities, and [verification history] for dated evidence.
 
 This is a source-checkout demo.  Distribution publishing and automated deployment are intentionally
 outside its quality/release contract.

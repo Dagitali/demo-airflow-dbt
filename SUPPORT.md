@@ -32,7 +32,7 @@ Include the revision, operating system, Python version, selected environment, ex
 redacted error.  Prefer the committed synthetic fixtures and a temporary warehouse.  Distinguish
 local results from hosted CI and live-source availability.  Attach no warehouse files, raw live
 responses, credentials or employee/expense records.  The [issue template] provides a starting point;
-access to private repository issues follows repository membership.
+public issues are visible to everyone. Use the [security policy] for sensitive reports.
 
 [issue template]: .github/ISSUE_TEMPLATE/bug_report.md
 [security policy]: SECURITY.md
