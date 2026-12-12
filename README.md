@@ -1,15 +1,40 @@
+<!--
+README.md
+demo-airflow-dbt
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+Demo Airflow dbt.
+
+Maintainer Notes
+- Verify behavior against executable sources before updating this guide.
+- Link canonical procedures; retain explicit support and authorization boundaries.
+-->
+
 # Demo Airflow dbt
 
-Interview-ready local Northeast airport weather exposure analytics: Boston (KBOS),
-JFK (KJFK), Newark (KEWR). Python ingestion, DuckDB, dbt and Airflow.
-Same data contract, SQL, fixtures and common tests as the sibling demo.
-No corporate travel records or actual delay claims. No cloud account or API key required.
+Models and SQL tests come from public `demo-dbt-travel` through a commit-pinned Git package.
+`make install` downloads it explicitly; no sibling clone or GitHub token is required.  See
+[shared dbt setup].
+
+Interview-ready local Northeast airport weather exposure analytics: Boston (KBOS), JFK (KJFK),
+Newark (KEWR).  Python ingestion, DuckDB, dbt and Airflow.  Shared SQL and comparable data
+contracts, fixtures and common tests across the orchestration demos.  No corporate travel records or
+actual delay claims.  No cloud account or API key required.
+
+- [Quick Start](#quick-start)
+- [Orchestrator](#orchestrator)
+- [Incremental Processing and Recovery](#incremental-processing-and-recovery)
+- [Standards and Further Reading](#standards-and-further-reading)
+- [Contributing and License](#contributing-and-license)
+- [Quality and Shared Contracts](#quality-and-shared-contracts)
+- [Example Data Flow](#example-data-flow)
 
 ## Quick Start
 
-Prerequisite: [uv](https://docs.astral.sh/uv/) and Python 3.13 (uv can provision it).
-Run commands from this repository root. Source checkout is the supported execution
-layout: dbt models and fixtures are repository assets, not wheel package resources.
+Prerequisite: [uv] and Python 3.13 (uv can provision it).  Run commands from this repository root.
+Source checkout is the supported execution layout: dbt models and fixtures are repository assets,
+not wheel package resources.
 
 ```sh
 make install
@@ -21,10 +46,10 @@ make backfill
 make live
 ```
 
-`make demo` uses clearly labeled synthetic weather dated 2026-11-29, including normal,
-elevated and unknown observations. `make live` always calls NWS and fails on an
-unavailable API; it never silently substitutes fixtures. `TRAVEL_WAREHOUSE` can set
-an absolute alternative DuckDB path. Default: `data/travel.duckdb`.
+`make demo` uses clearly labeled synthetic weather dated 2026-11-29, including normal, elevated and
+unknown observations.  `make live` always calls NWS and fails on an unavailable API; it never
+silently substitutes fixtures.  `TRAVEL_WAREHOUSE` can set an absolute alternative DuckDB path.
+Default: `data/travel.duckdb`.
 
 Query results with Python:
 
@@ -44,12 +69,10 @@ uv run --no-sync python scripts/smoke_orchestrator.py
 uv run --no-sync airflow standalone
 ```
 
-TaskFlow DAG `travel_weather`: extract -> transform, 06:00 UTC daily, previous
-scheduled data interval's UTC calendar date, retries=2, max_active_runs=1,
-catchup=False to avoid accidental requests beyond NWS retention. For a live
-backfill use the common CLI with explicit dates. Enable catchup only inside
-available history. `TRAVEL_FIXTURE=1` is an explicit smoke-only override.
-
+TaskFlow DAG `travel_weather`: extract -> transform, 06:00 UTC daily, previous scheduled data
+interval's UTC calendar date, retries=2, max_active_runs=1, catchup=False to avoid accidental
+requests beyond NWS retention.  For a live backfill use the common CLI with explicit dates.  Enable
+catchup only inside available history.  `TRAVEL_FIXTURE=1` is an explicit smoke-only override.
 
 ## Incremental Processing and Recovery
 
@@ -60,33 +83,29 @@ uv run --no-sync travel-demo backfill --date 2026-11-28 --end 2026-11-29 --fixtu
 uv run --no-sync travel-demo build --date 2026-11-29         # recover failed dbt step
 ```
 
-Serialize all writers. Fixtures replace live data for the same date: use separate
-`TRAVEL_WAREHOUSE` paths when comparing them. Audits append on successful replays;
-fact counts remain stable. Tests use temporary warehouses and include actual dbt
-builds, corrections, deletion reconciliation, failures and multi-day preservation.
+Cooperating CLI and scheduler writers use a warehouse-scoped lock.  Fixtures replace live data for
+the same date: use separate `TRAVEL_WAREHOUSE` paths when comparing them.  Audits append on
+successful replays; fact counts remain stable.  Tests use temporary warehouses and include actual
+dbt builds, corrections, deletion reconciliation, failures and multi-day preservation.
 
 ## Standards and Further Reading
 
-- [Architecture, tradeoffs and interview walkthrough](docs/ARCHITECTURE.md)
-- [Source evaluation, units and risk interpretation](docs/SOURCES.md)
-- [Local verification evidence](docs/VERIFICATION.md)
-- `uv.lock` records each project's resolved environment; CI installs with `uv sync --locked`.
-- Popo consumer policy is in `pyproject.toml`. Optional local check:
-  `make self-check`.
+Use the [Documentation index] for maintained user and contributor guides.  [Architecture] explains
+reusable component ownership; the [scenario walkthrough] and [source evaluation] explain weather
+units and metric interpretation.  [shared dbt setup] and [archive replay] cover package ownership
+and recovery.
 
-This Dagitali repository is hosted at https://github.com/Dagitali/demo-airflow-dbt.
-GitHub Actions provides CI; local verification evidence is recorded separately.
-No production deployment is implied.
+See [release archive] for version-specific scope and upgrades.  After pulling changes, run
+`make install` before `make check`: Git does not install ignored generated dependencies.  Current
+package pins belong in committed metadata, not copied setup policy.
 
 ## Contributing and License
 
-See [contributing](CONTRIBUTING.md), [security](SECURITY.md),
-[changelog](CHANGELOG.md) and the [MIT license](LICENSE).
+See [contributing guide], [security policy], [changelog] and the [MIT License].
 
 ## Quality and Shared Contracts
 
-Run `make check-pre-push` for the complete offline gate.
-See [publication and parity policy](docs/PUBLICATION.md).
+Run `make check-pre-push` for the complete offline gate.  See [release policy].
 
 ## Example Data Flow
 
@@ -98,11 +117,20 @@ flowchart LR
     D --> E[Airport-Day Mart]
 ```
 
-The fixture produces 4 observations per airport/day: 2 elevated, 1 unknown and
-1 normal. The elevated observation percentage is 50%; it is not a flight-delay
-rate. `make demo` demonstrates one day and `make backfill` demonstrates two.
+The fixture produces 4 observations per airport/day: 2 elevated, 1 unknown and 1 normal.  The
+elevated observation percentage is 50%; it is not a flight-delay rate.  `make demo` demonstrates one
+day and `make backfill` demonstrates two.
 
-See [dependency policy and advisory checks](docs/DEPENDENCIES.md).
-
-The prepared [0.1.5 release](docs/releases/v0.1.5.md) awaits maintainer review;
-this record does not indicate a published release.
+[Architecture]: ARCHITECTURE.md
+[changelog]: CHANGELOG.md
+[contributing guide]: CONTRIBUTING.md
+[MIT License]: LICENSE
+[security policy]: SECURITY.md
+[scenario walkthrough]: docs/ARCHITECTURE.md
+[release policy]: docs/PUBLICATION.md
+[Documentation index]: docs/README.md
+[archive replay]: docs/REPLAY.md
+[shared dbt setup]: docs/SHARED_DBT.md
+[source evaluation]: docs/SOURCES.md
+[release archive]: docs/releases/README.md
+[uv]: https://docs.astral.sh/uv/

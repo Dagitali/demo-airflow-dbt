@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "demo-airflow-dbt"
-version = "0.1.6"
+version = "0.2.0"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -56,6 +56,8 @@ files = [
   "src/travel_demo/contracts.py",
   "src/travel_demo/hooks.py",
   "src/travel_demo/markdown.py",
+  "src/travel_demo/archive.py",
+  "src/travel_demo/locking.py",
 ]
 
 [tool.uv]
@@ -75,7 +77,7 @@ dev = [
   "pre-commit>=4,<5",
   "markdown-it-py>=4.3.0,<5",
   "PyYAML>=6,<7",
-  "popo @ git+https://github.com/Dagitali/popo.git@969c013ec74effc3313a8e5bb08cb29e24bfc653",
+  "popo @ git+https://github.com/Dagitali/popo.git@5c6af66b0c02bba310f004cae5016c9478702037",
 ]
 
 [tool.popo.profiles.guardrails]
@@ -120,6 +122,8 @@ include = [
   "src/travel_demo/contracts.py",
   "src/travel_demo/hooks.py",
   "src/travel_demo/markdown.py",
+  "src/travel_demo/archive.py",
+  "src/travel_demo/locking.py",
   "scripts/*.py",
   "dags/*.py",
 ]
