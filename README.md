@@ -108,8 +108,10 @@ rate. `make demo` demonstrates one day and `make backfill` demonstrates two.
 
 See [dependency policy and advisory checks](docs/DEPENDENCIES.md).
 
-See [release records](docs/releases/README.md) for historical preparation and
-current candidate scope. Candidate records do not authorize publication.
+See the [v0.2.0 release notes](docs/releases/v0.2.0.md) for delivered features,
+upgrade instructions and operating boundaries, and [release records](docs/releases/README.md)
+for historical preparation notes. After upgrading, run `make install` before
+`make check`: pulling Git changes does not download the shared dbt package.
 
 See [shared dbt ownership and setup](docs/SHARED_DBT.md).
 

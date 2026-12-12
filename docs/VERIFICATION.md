@@ -1,5 +1,33 @@
 # Local Verification — 2026-12-01
 
+## Release 0.2.0 Verification
+
+On 2026-12-12, release/0.2.0 was prepared from reviewed develop commit
+`82c4c087a70c93c0c23b91b59f262be7e9a3b81a` with final release wording.
+Python, local lock metadata and the consumer dbt project already report 0.2.0;
+no dependency versions, runtime code or shared SQL pins changed in this pass.
+
+`make install` and `make check-pre-push` passed in an isolated Python 3.13.15
+environment: 106 tests, Ruff lint/format, strict core types, Popo/NumPy contracts,
+Markdown headings/links, lock/source checks, local parity and the real Airflow
+fixture DAG. The standalone locked audit checked all 195 registry pins and found
+no known vulnerabilities. Fresh-clone/default/alternate hook results and hosted
+release checks are recorded in the associated release PR.
+
+The temporary validation environment was selected with VENV_DIR; a macOS hidden
+flag on the first environment's editable-path file was an environment issue, not
+a source change. The successful environment used copied package files outside
+Documents. Reproduction uses the documented explicit setup before validation.
+
+Shared package pins, models, fixtures and runtime/tooling contracts match the two
+sibling demos. Only the Airflow release index and its reviewed manifest hash now
+differ because this pass finalizes Airflow alone. Full sibling-manifest comparison
+will report that intentional documentation difference until their release indexes
+are finalized; no guardrail or runtime contract was relaxed.
+
+This execution record and final-form release notes do not create a Git tag,
+GitHub release or deployed artifact. Earlier snapshots below remain historical.
+
 ## Shared dbt Git Package Verification
 
 On 2026-12-11, all three consumers passed their offline quality gates and actual

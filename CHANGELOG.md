@@ -4,7 +4,7 @@
 
 No additional changes recorded.
 
-## [0.2.0] - 2026-12-09
+## [0.2.0] - 2026-12-12
 
 - Add checksum-verified, source-preserving offline replay and legacy audit export.
 - Expose stage/replay CLI commands, raw-only recovery and portable manifests.
@@ -14,7 +14,7 @@ No additional changes recorded.
 - Source public demo-dbt-travel v0.1.5 through a commit-pinned Git dependency.
 - Verify dependency locks and installed SQL hashes offline without mutation.
 - Keep setup explicit and CI independent of sibling credentials/clones.
-- Move Dagster-specific source mappings into its own integration layer.
+- Keep Airflow orchestration separate from the shared SQL package.
 
 ## [0.1.6] - 2026-12-09
 

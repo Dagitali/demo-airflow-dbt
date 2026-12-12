@@ -57,10 +57,16 @@ are intentionally outside its quality/release contract.
 
 ## GitFlow Release Preparation
 
-Start `release/0.1.5` from the reviewed develop baseline and open a release PR
-into main. Keep release work limited to approved patch fixes, version metadata,
-changelog entries and release evidence. The version-specific record is
-[release 0.1.5](releases/v0.1.5.md).
+Start `release/0.2.0` from the reviewed develop baseline and open a release PR
+into main. The shared dbt, writer-locking and archive-replay features are already
+reviewed and integrated into develop. Keep release-branch changes limited to
+approved fixes, version consistency, final changelog/release notes and evidence.
+The version-specific record is [release 0.2.0](releases/v0.2.0.md).
+
+Prepare versioned notes in final release form, with an explicit date, upgrade
+instructions and operating boundaries. This editorial convention does not create
+a Git tag, GitHub release or deployed artifact. Run the full gate, fixture smoke,
+fresh-clone bootstrap and current dependency audit against the release revision.
 
 Review and successful CI do not authorize merging, tagging, publication or a
 visibility change. Each action requires explicit maintainer authorization.
