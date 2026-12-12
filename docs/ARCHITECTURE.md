@@ -1,4 +1,19 @@
-# Architecture and Interview Walkthrough
+<!--
+ARCHITECTURE.md
+demo-airflow-dbt/docs
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+Scenario Architecture and Interview Walkthrough.
+
+Maintainer Notes
+- Verify behavior against executable sources before updating this guide.
+- Link canonical procedures; retain explicit support and authorization boundaries.
+-->
+
+# Scenario Architecture and Interview Walkthrough
+
+See [component ownership] for the reusable layer boundaries.
 
 `NWS / synthetic fixture -> immutable content-addressed JSON -> validated raw.weather`
 `-> dbt stg_weather -> incremental fct_weather_risk -> mart_airport_day`
@@ -17,8 +32,8 @@ execute in the dbt model transaction; integration tests verify correction/deleti
 Quality: unit/range/station/time contracts before load, PK uniqueness, explicit missing measures,
 per-date airport coverage, mart grain and metric bounds, full raw/fact reconciliation.  No minimum
 observation cadence is enforced: coverage is a presence check, not proof of 24-hour completeness.
-Monitor observation counts and missingness before real decisions.  Captured manifests can now be
-validated and restored internally; the public replay CLI follows in the next feature PR.
+Monitor observation counts and missingness before real decisions.  Captured manifests can be
+validated and restored with the public stage/replay CLI. See [archive replay].
 
 - [Operational Boundaries](#operational-boundaries)
 - [Five-Minute Interview Story](#five-minute-interview-story)
@@ -54,14 +69,19 @@ unique artifact paths.
 Popo uses the immutable heading-anchor fix based on v0.24.6, declared in pyproject.toml.  Use
 `make self-check`; a sibling Popo checkout is not needed.  Shared Make rules are adopted under
 `.make`, with source hashes and reviewed adaptations recorded in `.make/upstream.json`.  See the
-[Make guide](../.make/README.md).
+[Make guide].
 
-The three demos currently carry matching dbt models/tests and fixture contracts.  ETLPlus uses its
+The consumers use the same pinned external dbt models/tests and matching fixture contracts.  ETLPlus uses its
 published client and transform APIs in its own demo; Airflow and Dagster retain their
 domain-specific requests adapter.  See each project's source and dependency policy for the current
 installed baseline.
 
 ## Shared Transformations
 
-Models and SQL tests now come from the pinned [shared package](SHARED_DBT.md).  The consumer owns
+Models and SQL tests now come from the pinned [shared package].  The consumer owns
 its profile and orchestration rather than editable SQL copies.
+
+[Make guide]: ../.make/README.md
+[component ownership]: ../ARCHITECTURE.md
+[archive replay]: REPLAY.md
+[shared package]: SHARED_DBT.md

@@ -1,3 +1,16 @@
+<!--
+README.md
+demo-airflow-dbt/.make
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+Make Include Architecture.
+
+Maintainer Notes
+- Verify behavior against executable sources before updating this guide.
+- Link canonical procedures; retain explicit support and authorization boundaries.
+-->
+
 # Make Include Architecture
 
 The root Makefile declares project variables and demo-specific targets, then
@@ -17,9 +30,11 @@ packages. The copied environment guard refuses to replace incompatible paths.
 `make venv` creates/reuses the environment without installing project packages.
 Use `make show-venv` to inspect interpreter selection and overridable settings.
 
+- [Source and Adaptations](#source-and-adaptations)
+
 ## Source and Adaptations
 
-Source: [Popo Makefile](https://github.com/Dagitali/popo/blob/8723b2a1d32aee380e1f378ce2629e0c2a3f0c1e/Makefile)
+Source: [Popo Makefile]
 and its `.make` modules at revision `8723b2a1d32aee380e1f378ce2629e0c2a3f0c1e`. `common.mk` and `policy.mk`
 are byte-identical copies. `python.mk` exposes three command overrides for
 setup, dependency checking and hook installation; default commands retain Popo's
@@ -32,3 +47,5 @@ these bytes offline; no check downloads or silently synchronizes Make fragments.
 For an intentional update, review the upstream diff and update the manifest,
 customization review and tests together. No packaging/publishing targets are
 selected because these demos support source-checkout execution.
+
+[Popo Makefile]: https://github.com/Dagitali/popo/blob/8723b2a1d32aee380e1f378ce2629e0c2a3f0c1e/Makefile

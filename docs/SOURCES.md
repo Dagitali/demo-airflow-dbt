@@ -1,17 +1,30 @@
+<!--
+SOURCES.md
+demo-airflow-dbt/docs
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+Source Selection and Contracts.
+
+Maintainer Notes
+- Verify behavior against executable sources before updating this guide.
+- Link canonical procedures; retain explicit support and authorization boundaries.
+-->
+
 # Source Selection and Contracts
 
-Evaluated 2026-12-01.  Both demos use identical NWS airport weather observations.  No employee,
+Evaluated 2026-12-01.  The orchestration demos use the same NWS airport weather contract.  No employee,
 expense, itinerary or synthetic corporate records are included.  The committed test weather is
 deliberately synthetic and marked `synthetic_fixture`.  Live rows are marked `nws_live`; replaying a
 date replaces its provenance along with its rows.
 
 | Source | Suitability | Decision |
 | --- | --- | --- |
-| [BTS reporting carrier on-time](https://www.transtats.bts.gov/DL_SelectFields.aspx?QO_fu146_anzr=b0-gvzr&gnoyr_VQ=FGJ) | Real flight delays, monthly ZIP/CSV releases; not employee travel; delayed publication and larger downloads | Best future actual-delay enrichment, excluded from daily live demo |
-| [FAA airport status](https://nasstatus.faa.gov/) | Operational disruption context; official site does not by itself establish a supported historical REST contract | Do not scrape or treat as stable historical API |
-| [OpenSky](https://openskynetwork.github.io/opensky-api/rest.html) | Aircraft states, not tickets/delay causes; OAuth client credentials recommended; anonymous live state probe succeeded, but credits/history vary | Excluded |
-| [NWS API](https://www.weather.gov/documentation/services-web-api) | Public REST GeoJSON, no API key; ASOS airport stations | Selected: KBOS, KJFK, KEWR |
-| [Aviation Weather Center](https://aviationweather.gov/data/api/) | Documented METAR REST alternative; limited history, rate/row limits | Future adapter, not implemented |
+| [BTS reporting carrier on-time] | Real flight delays, monthly ZIP/CSV releases; not employee travel; delayed publication and larger downloads | Best future actual-delay enrichment, excluded from daily live demo |
+| [FAA airport status] | Operational disruption context; official site does not by itself establish a supported historical REST contract | Do not scrape or treat as stable historical API |
+| [OpenSky] | Aircraft states, not tickets/delay causes; OAuth client credentials recommended; anonymous live state probe succeeded, but credits/history vary | Excluded |
+| [NWS API] | Public REST GeoJSON, no API key; ASOS airport stations | Selected: KBOS, KJFK, KEWR |
+| [Aviation Weather Center] | Documented METAR REST alternative; limited history, rate/row limits | Future adapter, not implemented |
 
 NWS endpoint: `/stations/{station}/observations?start=...&end=...&limit=500`.  UTC daily partitions
 are half-open [00:00, next 00:00); follow `pagination.next`, cap at 20 pages, validate host and
@@ -41,3 +54,9 @@ require timezone modeling.
 - BTS September 2026 reporting-carrier ZIP: HTTP HEAD 200, Content-Length 28,110,802.  File contents
   were not downloaded or validated; no BTS ingestion is implemented.
 - FAA status website was evaluated as a source option; its API was not live-tested.
+
+[Aviation Weather Center]: https://aviationweather.gov/data/api/
+[FAA airport status]: https://nasstatus.faa.gov/
+[OpenSky]: https://openskynetwork.github.io/opensky-api/rest.html
+[BTS reporting carrier on-time]: https://www.transtats.bts.gov/DL_SelectFields.aspx?QO_fu146_anzr=b0-gvzr&gnoyr_VQ=FGJ
+[NWS API]: https://www.weather.gov/documentation/services-web-api

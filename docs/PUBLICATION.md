@@ -1,3 +1,16 @@
+<!--
+PUBLICATION.md
+demo-airflow-dbt/docs
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+Publication and CI Policy.
+
+Maintainer Notes
+- Verify behavior against executable sources before updating this guide.
+- Link canonical procedures; retain explicit support and authorization boundaries.
+-->
+
 # Publication and CI Policy
 
 - [Quality Gates](#quality-gates)
@@ -27,7 +40,8 @@ manifest.  Independent manifests alone cannot prove synchronization across repos
 actual sibling clones before integrating shared changes:
 
 ```sh
-.venv/bin/python -m travel_demo.parity --reference ../demo-airflow-dbt --reference ../demo-dagster-dbt --reference ../demo-etlplus-dbt
+REFERENCE_PROJECT=/absolute/path/to/reviewed-reference
+.venv/bin/python -m travel_demo.parity --reference "$REFERENCE_PROJECT"
 ```
 
 Intentional shared changes must update all implementations and manifests through reviewed PRs.  Do
@@ -35,12 +49,9 @@ not regenerate hashes to suppress unexplained drift.
 
 ## Environments and Hooks
 
-Default setup uses .venv.  `make install VENV_DIR=/absolute/path/to/env` selects an alternate
-managed environment; `make hooks` must use that same VENV_DIR.  Hooks record the installing
-interpreter's environment, export its VIRTUAL_ENV and put its bin directory first on PATH.  Moving
-the environment requires reinstallation.  Checks honor an active VIRTUAL_ENV.  If overriding PYTHON
-with another command, also set PYTHON_TOOL_BIN for native subprocesses such as dbt.  This is
-explicit because PYTHON can be a command prefix, not merely an executable pathname.
+Use the canonical [environment and hook instructions].
+Select the same environment during setup and hook installation; validation must use installed
+tools without implicit synchronization. [Testing] explains gate selection.
 
 ## Maintainer Checklist
 
@@ -53,19 +64,19 @@ explicit because PYTHON can be a command prefix, not merely an executable pathna
 
 The 2026-12-02 hosted audit recorded private-plan protection/reporting restrictions.  Recheck those
 settings at publication.  Proposed settings remain reviewable in `config/branch-protection.json`;
-the file does not establish hosted enforcement.  See SECURITY.md for the reporting boundary and
-VERIFICATION.md for dated evidence.
+the file does not establish hosted enforcement.  See [security] for the reporting boundary and
+[verification history] for dated evidence.
 
 This is a source-checkout demo.  Distribution publishing and automated deployment are intentionally
 outside its quality/release contract.
 
 ## GitFlow Release Preparation
 
-Start `release/0.2.0` from the reviewed develop baseline and open a release PR into main.  The
-shared dbt, writer-locking and archive-replay features are already reviewed and integrated into
-develop.  Keep release-branch changes limited to approved fixes, version consistency, final
-changelog/release notes and evidence.  The version-specific record is
-[release 0.2.0](releases/v0.2.0.md).
+Start `release/MAJOR.MINOR.PATCH` from the reviewed develop baseline and open a release PR into
+main. Keep release-branch changes limited to approved fixes, version consistency, final
+changelog/release notes and evidence. Use the [release archive] and
+[release template] for candidate-specific scope. Features belong in reviewed
+feature PRs into develop.
 
 Prepare versioned notes in final release form, with an explicit date, upgrade instructions and
 operating boundaries.  This editorial convention does not create a Git tag, GitHub release or
@@ -76,3 +87,10 @@ Review and successful CI do not authorize merging, tagging, publication or a vis
 Each action requires explicit maintainer authorization.  After an authorized main integration,
 synchronize the approved release changes back into develop through a reviewed PR.  Do not finish the
 GitFlow release or create a tag while the candidate is awaiting review.
+
+[environment and hook instructions]: ../CONTRIBUTING.md#locked-validation-and-alternate-environments
+[security]: ../SECURITY.md
+[Testing]: TESTING.md
+[verification history]: VERIFICATION.md
+[release archive]: releases/README.md
+[release template]: releases/TEMPLATE.md

@@ -1,3 +1,16 @@
+<!--
+PULL_REQUEST_TEMPLATE.md
+demo-airflow-dbt/.github
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+Problem and Resulting Behavior.
+
+Maintainer Notes
+- Verify behavior against executable sources before updating this guide.
+- Link canonical procedures; retain explicit support and authorization boundaries.
+-->
+
 ## Problem and Resulting Behavior
 
 ## Validation

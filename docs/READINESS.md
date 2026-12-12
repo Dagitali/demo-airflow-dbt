@@ -1,3 +1,16 @@
+<!--
+READINESS.md
+demo-airflow-dbt/docs
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+Public-Readiness Workflow.
+
+Maintainer Notes
+- Verify behavior against executable sources before updating this guide.
+- Link canonical procedures; retain explicit support and authorization boundaries.
+-->
+
 # Public-Readiness Workflow
 
 - [Current Validation Contract](#current-validation-contract)
@@ -28,8 +41,8 @@ feature work.  Integrate approved develop changes into main through a separately
 process.  No document authorizes automatic merging, visibility changes, repository-rule changes,
 tags or package publishing.
 
-See [publication policy](PUBLICATION.md) for the maintainer checklist and
-[dated verification](VERIFICATION.md) for execution evidence.  Historical branch names and test
+See [publication policy] for the maintainer checklist and
+[dated verification] for execution evidence.  Historical branch names and test
 counts describe their dated snapshots, not current routing.
 
 ## Hosted Settings to Confirm
@@ -42,8 +55,11 @@ pass.
 
 ## Released Tooling Baseline
 
-The candidate pins the verified Popo v0.24.6 commit `969c013ec74effc3313a8e5bb08cb29e24bfc653`.  The
-parser declaration requires markdown-it-py >=4.3.0,<5.  The earlier Popo PR #16 dependency is
-historical; this candidate no longer depends on an unreleased review commit.
+Read [dependency policy] and the committed metadata for the current reviewed
+baseline. The declared Popo source may include an immutable review commit after a release;
+review that upstream change before integration rather than assuming a version label proves
+compatibility. Make-source provenance is independently recorded in `.make/upstream.json`.
 
-See [dependency policy](DEPENDENCIES.md) for origin checks and advisory CI.
+[dependency policy]: DEPENDENCIES.md
+[publication policy]: PUBLICATION.md
+[dated verification]: VERIFICATION.md

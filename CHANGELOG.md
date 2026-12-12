@@ -1,3 +1,16 @@
+<!--
+CHANGELOG.md
+demo-airflow-dbt
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+Changelog.
+
+Maintainer Notes
+- Verify behavior against executable sources before updating this guide.
+- Link canonical procedures; retain explicit support and authorization boundaries.
+-->
+
 # Changelog
 
 - [Unreleased](#unreleased)
@@ -11,7 +24,9 @@
 
 ## Unreleased
 
-No additional changes recorded.
+- Align Markdown overviews, reference links and documentation ownership with Popo.
+- Add reusable architecture, workflow, support, validation and release-record guides.
+- Correct stale replay, shared SQL ownership and readiness dependency guidance.
 
 ## [0.2.0] - 2026-12-12
 
@@ -59,13 +74,13 @@ No additional changes recorded.
 - Preserve CLI commands, warehouse/data contracts, models and risk interpretation.
 
 This entry describes a prepared candidate, not an existing tag or publication.
-See [release preparation](docs/releases/v0.1.5.md).
+See [release preparation].
 
 ## 0.1.4 and Earlier
 
 These notes were already present in the v0.1.4 tag.  They are retained as the historical baseline
 and are not newly introduced by 0.1.5.  See the
-[historical tag records](docs/releases/README.md#historical-tag-records) for version-specific scope
+[historical tag records] for version-specific scope
 and original tag/metadata evidence.
 
 - Reject stale locks and keep validation commands free of environment syncing.
@@ -80,3 +95,6 @@ and original tag/metadata evidence.
 - Refresh hosted CI evidence without changing historical local test records.
 - Add pinned local guardrails and typed NumPy ingestion contracts.
 - Enforce offline CI, dependency updates and shared contract drift checks.
+
+[historical tag records]: docs/releases/README.md#reading-the-records
+[release preparation]: docs/releases/v0.1.5.md

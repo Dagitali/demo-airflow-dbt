@@ -1,3 +1,16 @@
+<!--
+AGENTS.md
+demo-airflow-dbt
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+Agent Instructions.
+
+Maintainer Notes
+- Verify behavior against executable sources before updating this guide.
+- Link canonical procedures; retain explicit support and authorization boundaries.
+-->
+
 # Agent Instructions
 
 Preserve unrelated changes and inspect Git status before editing.  Use feature branches and reviewed

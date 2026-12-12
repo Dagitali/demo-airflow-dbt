@@ -1,3 +1,16 @@
+<!--
+DEPENDENCIES.md
+demo-airflow-dbt/docs
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+Dependency Policy.
+
+Maintainer Notes
+- Verify behavior against executable sources before updating this guide.
+- Link canonical procedures; retain explicit support and authorization boundaries.
+-->
+
 # Dependency Policy
 
 - [Reviewed Baseline](#reviewed-baseline)
@@ -9,7 +22,7 @@
 ## Reviewed Baseline
 
 Popo uses the immutable Markdown-anchor fix from
-[Popo PR #18](https://github.com/Dagitali/popo/pull/18) at commit
+[Popo PR #18] at commit
 `5c6af66b0c02bba310f004cae5016c9478702037`, based on v0.24.6. This review commit
 preserves GitHub heading separators; review the upstream fix before release integration.
 The adopted Make includes retain their original released provenance in `.make/upstream.json`.
@@ -54,4 +67,7 @@ before release.
 The shared SQL package is a separate immutable Git dependency on public demo-dbt-travel v0.1.5.  The
 committed dbt lockfile and reviewed per-file SHA-256 hashes are verified offline.  Explicit setup
 resolves the Git package; ordinary checks reject metadata or installed-source drift without fetching
-or writing.  See [shared dbt setup](SHARED_DBT.md) for the intentional update procedure.
+or writing.  See [shared dbt setup] for the intentional update procedure.
+
+[shared dbt setup]: SHARED_DBT.md
+[Popo PR #18]: https://github.com/Dagitali/popo/pull/18

@@ -1,13 +1,26 @@
+<!--
+README.md
+demo-airflow-dbt
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+Demo Airflow dbt.
+
+Maintainer Notes
+- Verify behavior against executable sources before updating this guide.
+- Link canonical procedures; retain explicit support and authorization boundaries.
+-->
+
 # Demo Airflow dbt
 
-Models and SQL tests come from public `demo-dbt-travel` v0.1.5 through a commit-pinned Git package.
+Models and SQL tests come from public `demo-dbt-travel` through a commit-pinned Git package.
 `make install` downloads it explicitly; no sibling clone or GitHub token is required.  See
-[shared dbt setup](docs/SHARED_DBT.md).
+[shared dbt setup].
 
 Interview-ready local Northeast airport weather exposure analytics: Boston (KBOS), JFK (KJFK),
-Newark (KEWR).  Python ingestion, DuckDB, dbt and Airflow.  Same data contract, SQL, fixtures and
-common tests as the sibling demo.  No corporate travel records or actual delay claims.  No cloud
-account or API key required.
+Newark (KEWR).  Python ingestion, DuckDB, dbt and Airflow.  Shared SQL and comparable data
+contracts, fixtures and common tests across the orchestration demos. No corporate travel records
+or actual delay claims. No cloud account or API key required.
 
 - [Quick Start](#quick-start)
 - [Orchestrator](#orchestrator)
@@ -19,7 +32,7 @@ account or API key required.
 
 ## Quick Start
 
-Prerequisite: [uv](https://docs.astral.sh/uv/) and Python 3.13 (uv can provision it).  Run commands
+Prerequisite: [uv] and Python 3.13 (uv can provision it).  Run commands
 from this repository root.  Source checkout is the supported execution layout: dbt models and
 fixtures are repository assets, not wheel package resources.
 
@@ -78,26 +91,25 @@ dbt builds, corrections, deletion reconciliation, failures and multi-day preserv
 
 ## Standards and Further Reading
 
-- [Architecture, tradeoffs and interview walkthrough](docs/ARCHITECTURE.md)
-- [Source evaluation, units and risk interpretation](docs/SOURCES.md)
-- [Local verification evidence](docs/VERIFICATION.md)
-- `uv.lock` records each project's resolved environment; CI installs with `uv sync --locked`.
-- Popo consumer policy is in `pyproject.toml`. Optional local check:
-  `make self-check`.
+Use the [documentation index] for maintained user and contributor guides.
+[Architecture] explains reusable component ownership; the
+[scenario walkthrough] and [source evaluation] explain
+weather units and metric interpretation. [Shared dbt setup] and
+[archive replay] cover package ownership and recovery.
 
-This Dagitali repository is hosted at https://github.com/Dagitali/demo-airflow-dbt.  GitHub Actions
-provides CI; local verification evidence is recorded separately.  No production deployment is
-implied.
+See [release records] for version-specific scope and upgrades.
+After pulling changes, run `make install` before `make check`: Git does not install ignored
+generated dependencies. Current package pins belong in committed metadata, not copied setup policy.
 
 ## Contributing and License
 
-See [contributing](CONTRIBUTING.md), [security](SECURITY.md), [changelog](CHANGELOG.md) and the
-[MIT license](LICENSE).
+See [contributing], [security], [changelog] and the
+[MIT license].
 
 ## Quality and Shared Contracts
 
 Run `make check-pre-push` for the complete offline gate.  See
-[publication and parity policy](docs/PUBLICATION.md).
+[publication and parity policy].
 
 ## Example Data Flow
 
@@ -113,13 +125,16 @@ The fixture produces 4 observations per airport/day: 2 elevated, 1 unknown and 1
 elevated observation percentage is 50%; it is not a flight-delay rate.  `make demo` demonstrates one
 day and `make backfill` demonstrates two.
 
-See [dependency policy and advisory checks](docs/DEPENDENCIES.md).
-
-See the [v0.2.0 release notes](docs/releases/v0.2.0.md) for delivered features, upgrade instructions
-and operating boundaries, and [release records](docs/releases/README.md) for historical preparation
-notes.  After upgrading, run `make install` before `make check`: pulling Git changes does not
-download the shared dbt package.
-
-See [shared dbt ownership and setup](docs/SHARED_DBT.md).
-
-See [offline archive replay and writer locking](docs/REPLAY.md).
+[Architecture]: ARCHITECTURE.md
+[changelog]: CHANGELOG.md
+[contributing]: CONTRIBUTING.md
+[MIT license]: LICENSE
+[security]: SECURITY.md
+[scenario walkthrough]: docs/ARCHITECTURE.md
+[publication and parity policy]: docs/PUBLICATION.md
+[documentation index]: docs/README.md
+[archive replay]: docs/REPLAY.md
+[shared dbt setup]: docs/SHARED_DBT.md
+[source evaluation]: docs/SOURCES.md
+[release records]: docs/releases/README.md
+[uv]: https://docs.astral.sh/uv/

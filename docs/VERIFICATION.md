@@ -1,4 +1,21 @@
-# Local Verification — 2026-12-01
+<!--
+VERIFICATION.md
+demo-airflow-dbt/docs
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+Verification History.
+
+Maintainer Notes
+- Keep every result tied to its dated revision and execution environment.
+- Put maintained validation procedures in TESTING.md rather than historical snapshots.
+-->
+
+# Verification History
+
+These dated snapshots preserve evidence for particular revisions. They do not establish the
+current checkout’s test counts, dependency baseline or hosted settings. Use the
+[testing guide] for maintained validation procedures.
 
 - [Release 0.2.0 Verification](#release-020-verification)
 - [Shared dbt Git Package Verification](#shared-dbt-git-package-verification)
@@ -59,13 +76,13 @@ macros, ignore files, incremental corrections/deletions, writer locking and repl
 These are local execution results.  Hosted CI and dependency audit results belong to each feature PR
 and must be reviewed separately before integration or release.  Earlier snapshots below describe
 their execution date, including the old bundle transport; current setup and ownership are in
-[shared dbt setup](SHARED_DBT.md).
+[shared dbt setup].
 
 
 ## Historical Execution Snapshots
 
 This file contains dated execution snapshots.  Earlier test counts and branch references are
-historical; use [publication policy](PUBLICATION.md) for current commands and review routing.
+historical; use [publication policy] for current commands and review routing.
 
 
 Executed on macOS Apple Silicon with Python 3.13.15.  Each project has its own virtual environment
@@ -217,3 +234,7 @@ not external authorship of a supplied manifest.
 Fresh-clone and hosted results are recorded in the feature PRs.  All changes remain candidates for
 review into develop; no merge, tag or publication follows from these local results.  The shared
 bundle pins its exact review commit; review the upstream shared-package PR before its consumers.
+
+[publication policy]: PUBLICATION.md
+[shared dbt setup]: SHARED_DBT.md
+[testing guide]: TESTING.md
