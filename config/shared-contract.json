@@ -1,7 +1,7 @@
 {
   "version": 1,
   "files": {
-    "dbt/dbt_project.yml": "626d865080d0dfb0b2d400aa533000e81137955e586c14e2016d22bb812ca158",
+    "dbt/dbt_project.yml": "97beba633c767216dc854bdd9d4220c660f6523ee3bb111e6814f88b5fa23af9",
     "dbt/profiles.yml": "39ecf35079e733172cd347b5374e4ca6ec3dd093c04a9e1307765117640207d2",
     "tests/fixtures/weather.json": "9b11cfb1c14929da256cf694a1638b8db92a32d3f7345d7d39ea3af96979f1fd",
     "src/travel_demo/archive.py": "d0639d3771724022af211cbb4db9cf68acfc956958a011cd8ed2707d58aa8a55",
