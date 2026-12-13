@@ -17,6 +17,11 @@ These dated snapshots preserve evidence for particular revisions.  They do not e
 checkout’s test counts, dependency baseline or hosted settings.  Use the [testing guide] for
 maintained validation procedures.
 
+- [Dependency Policy Snapshot — 2026-12-13](#dependency-policy-snapshot--2026-12-13)
+  - [Recorded Tooling Baseline](#recorded-tooling-baseline)
+  - [Recorded Release Decision](#recorded-release-decision)
+  - [Recorded Compatibility Context](#recorded-compatibility-context)
+  - [Recorded Shared SQL Baseline](#recorded-shared-sql-baseline)
 - [Release Readiness Finalization — 2026-12-12](#release-readiness-finalization--2026-12-12)
 - [Release 0.2.0 Verification](#release-020-verification)
 - [Shared dbt Git Package Verification](#shared-dbt-git-package-verification)
@@ -29,6 +34,52 @@ maintained validation procedures.
 - [Validation Consistency Pass — 2026-12-03](#validation-consistency-pass--2026-12-03)
 - [CI and Dependency Repair — 2026-12-09](#ci-and-dependency-repair--2026-12-09)
 - [Shared dbt, Locking and Replay — 2026-12-09](#shared-dbt-locking-and-replay--2026-12-09)
+
+## Dependency Policy Snapshot — 2026-12-13
+
+Retrospective documentation snapshot recorded on December 13, 2026.  The dependency policy at
+revision `6010abe9bf54b03e0ae08899555c04d9b612082a` contained the text below.  It preserves the
+earlier v0.2.0 and December 12 review context; this entry is not a new upstream-status lookup, test
+run, advisory audit or release approval.  Use the [dependency policy] and committed metadata for
+current procedures and selected versions.
+
+### Recorded Tooling Baseline
+
+Popo uses the immutable Markdown-anchor fix from [Popo PR #18] at commit
+`5c6af66b0c02bba310f004cae5016c9478702037`, based on v0.24.6.  This review commit preserves GitHub
+heading separators; review the upstream fix before release integration.  The adopted Make includes
+retain their original released provenance in `.make/upstream.json`. markdown-it-py requires
+>=4.3.0,<5.  Runtime and development packages, including the isolated pip-audit 2.10.1 tool group,
+resolve through uv.lock.  Registry artifacts carry SHA-256 hashes.  The pre-commit-hooks v6.0.0
+revision is pinned to its full commit; CI pins remote actions and uv 0.13.13 explicitly.
+
+### Recorded Release Decision
+
+Version 0.2.0 retains the declared immutable Popo commit rather than downgrading to a tag without
+the anchor correction.  As checked on 2026-12-12, upstream PR #18 remains open and v0.24.6 is the
+latest tag.  This is a tested development-tool snapshot, not a released Popo version or an upstream
+approval.  Its use is part of this candidate's release review; no upstream merge or publication is
+performed by this repository.
+
+Registry auditing excludes the Git snapshot as described below.  Consumer tests, upstream test
+evidence and immutable origin checks support the decision but do not establish a security
+certification.  Prefer a released version containing the fix for a subsequent reviewed update;
+change Python metadata and uv.lock explicitly and rerun the complete gate and bootstrap then.
+
+### Recorded Compatibility Context
+
+DuckDB 2 removed fetchone from relations.  Tests and smoke queries now use the connection
+execute/fetch API, preserving the same row-count, replay, correction and recovery assertions.  Do
+not downgrade the lock or weaken tests to hide an incompatible upgrade.  Run `make check-pre-push`
+and fresh-clone bootstrap after dependency changes; review lock diffs and current audit results
+before release.
+
+### Recorded Shared SQL Baseline
+
+The shared SQL package is a separate immutable Git dependency on public demo-dbt-travel v0.1.5.  The
+committed dbt lockfile and reviewed per-file SHA-256 hashes are verified offline.  Explicit setup
+resolves the Git package; ordinary checks reject metadata or installed-source drift without fetching
+or writing.  See [shared dbt setup] for the intentional update procedure.
 
 ## Release Readiness Finalization — 2026-12-12
 
@@ -267,9 +318,11 @@ review into develop; no merge, tag or publication follows from these local resul
 bundle pins its exact review commit; review the upstream shared-package PR before its consumers.
 
 [release policy]: ../CONTRIBUTING.md#release-policy
+[dependency policy]: DEPENDENCIES.md
 [shared dbt setup]: SHARED_DBT.md
 [testing guide]: TESTING.md
 [release branch CI]: https://github.com/Dagitali/demo-airflow-dbt/actions/runs/48989533386
 [release dependency audit]: https://github.com/Dagitali/demo-airflow-dbt/actions/runs/48989537296
 [release PR CI]: https://github.com/Dagitali/demo-airflow-dbt/actions/runs/48989537322
 [release review]: https://github.com/Dagitali/demo-airflow-dbt/pull/20
+[Popo PR #18]: https://github.com/Dagitali/popo/pull/18
