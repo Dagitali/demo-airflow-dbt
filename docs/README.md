@@ -26,6 +26,9 @@ revisions.
 
 ## Document Scope
 
+Reusable procedures and blank templates are linked through [engineering guidance].  This checkout
+retains application-specific contracts, contributor commands and release evidence.
+
 Root Markdown provides project-wide entry points; this directory contains operating guides and
 versioned evidence.  Keep reusable procedures separate from scenario-specific units, fixtures and
 metrics.  The [Agent instructions] and [Contributing] describe contributor obligations.
@@ -60,7 +63,9 @@ Follow [Documentation synchronization] when commands or contracts change.
 | --- | --- |
 | Set up hooks, style and environment selection | [Development setup] and [Contributing] |
 | Understand test discovery and fixtures | [Tests overview] |
-| Choose validation and record evidence | [testing guide] |
+| Review reusable test design | [Testing guide] |
+| Coordinate release steps | [Release playbook] |
+| Choose validation and record evidence | [project testing guide] |
 | Review dependency origins and advisories | [dependency policy] |
 | Review CI responsibilities | [workflow map] |
 | Review integration routing and hosted rule boundaries | [Branch protection] |
@@ -97,6 +102,9 @@ installation guide or a live hosted-settings audit.
 [archive replay]: REPLAY.md
 [shared dbt setup]: SHARED_DBT.md
 [source evaluation]: SOURCES.md
-[testing guide]: TESTING.md
+[project testing guide]: TESTING.md
 [verification history]: VERIFICATION.md
+[engineering guidance]: engineering.md
+[Release playbook]: https://github.com/Dagitali/engineering/blob/main/playbooks/release.md
+[Testing guide]: https://github.com/Dagitali/engineering/blob/main/testing/python.md
 [release archive]: releases/README.md

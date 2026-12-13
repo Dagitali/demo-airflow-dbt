@@ -58,4 +58,4 @@ hosted branch protections.
 [contributing guide]: ../CONTRIBUTING.md
 [shared contracts]: ../CONTRIBUTING.md#shared-contracts
 [verification history]: VERIFICATION.md
-[release notes template]: releases/TEMPLATE.md
+[release notes template]: https://github.com/Dagitali/engineering/blob/main/templates/releases/python-package.md
