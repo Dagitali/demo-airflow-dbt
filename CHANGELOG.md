@@ -33,6 +33,8 @@ No additional changes recorded.
 Prepared patch candidate; no tag or publication is created by this entry.  See the
 [v0.2.2 release record].
 
+- Keep dependency policy independent of mutable pins; preserve the prior tooling snapshot in dated
+  verification history and align the remaining supported README navigation with Popo.
 - Document reusable design constraints and connect verified shared onboarding, task, interface,
   evidence and CI-incident guidance using Popo-equivalent reference names.
 - Link shared Engineering release/testing procedures and the blank release template as in Popo;

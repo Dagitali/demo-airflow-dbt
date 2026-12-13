@@ -135,6 +135,9 @@ units and interpretation.  The [shared dbt setup] owns the external SQL integrat
 
 ## Development
 
+Review [Python support] before selecting a runtime, and use the [automation settings reference] for
+environment and tool-selection controls.
+
 Run `make check-pre-push` for the complete offline gate and fixture pipeline.  Use the
 [contributing guide] for style and environment selection, the [Workflow map] for automation
 ownership and the [release policy] for candidate validation.  The [test layout] describes test
@@ -169,6 +172,7 @@ Use the [Documentation index] to choose a maintained guide.  The [source evaluat
 the [changelog] and [release archive] for version-specific scope and upgrades.  Current package pins
 belong in committed metadata rather than copied setup policy.
 
+[Python support]: #requirements
 [agent instructions]: AGENTS.md
 [Architecture]: ARCHITECTURE.md
 [changelog]: CHANGELOG.md
@@ -183,6 +187,7 @@ belong in committed metadata rather than copied setup policy.
 [support guide]: SUPPORT.md
 [scenario walkthrough]: docs/ARCHITECTURE.md
 [Configuration reference]: docs/CONFIGURATION.md
+[automation settings reference]: docs/CONFIGURATION.md#automation-settings
 [Documentation index]: docs/README.md
 [archive replay]: docs/REPLAY.md
 [shared dbt setup]: docs/SHARED_DBT.md
