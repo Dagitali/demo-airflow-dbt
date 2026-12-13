@@ -47,6 +47,7 @@ Follow [Documentation synchronization] when commands or contracts change.
 | Task | Guide |
 | --- | --- |
 | Install and run a fixture | [Quick Start] |
+| Select paths, environment settings and command flags | [Configuration reference] |
 | Understand component ownership | [architecture] |
 | Explain the airport-weather scenario | [scenario walkthrough] |
 | Interpret units and data limitations | [source evaluation] |
@@ -62,6 +63,7 @@ Follow [Documentation synchronization] when commands or contracts change.
 | Choose validation and record evidence | [testing guide] |
 | Review dependency origins and advisories | [dependency policy] |
 | Review CI responsibilities | [workflow map] |
+| Review integration routing and hosted rule boundaries | [Branch protection] |
 | Prepare release and publication review | [release policy] |
 | Check remaining public-readiness work | [readiness guide] |
 | Find help or report an issue | [support guide] |
@@ -81,6 +83,7 @@ installation guide or a live hosted-settings audit.
 [Contributing]: ../CONTRIBUTING.md
 [Development setup]: ../CONTRIBUTING.md#development-setup
 [Documentation synchronization]: ../CONTRIBUTING.md#documentation-synchronization
+[Branch protection]: ../CONTRIBUTING.md#protected-branches-and-pr-routing
 [release policy]: ../CONTRIBUTING.md#release-policy
 [Project overview]: ../README.md
 [Quick Start]: ../README.md#quick-start
@@ -88,6 +91,7 @@ installation guide or a live hosted-settings audit.
 [support guide]: ../SUPPORT.md
 [Tests overview]: ../tests/README.md
 [scenario walkthrough]: ARCHITECTURE.md
+[Configuration reference]: CONFIGURATION.md
 [dependency policy]: DEPENDENCIES.md
 [readiness guide]: READINESS.md
 [archive replay]: REPLAY.md
