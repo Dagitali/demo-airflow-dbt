@@ -184,6 +184,9 @@ setup, advisory checks and live-source operations have distinct network requirem
 
 ### Release Preparation
 
+Use the shared blank template with the project's [release record requirements].  Preserve the local
+section order, source-checkout support and actual evidence boundaries.
+
 Create `release/MAJOR.MINOR.PATCH` from the reviewed `develop` baseline only after the maintainer
 explicitly authorizes a release candidate.  Preparing documentation or fixing a bug does not imply
 that authorization.  Keep release-branch changes limited to approved fixes, version consistency,
@@ -235,6 +238,9 @@ historical tags or weaken checks to suppress an unexplained mismatch.
 ## Documentation
 
 ### Documentation Style
+
+Use the [engineering guidance] map for shared procedures and templates.  Retain local commands,
+contracts and evidence rather than importing another project's runtime or release promises.
 
 Use a file-overview HTML comment naming the file, project/path, purpose and maintainer notes.  Keep
 issue-template YAML frontmatter first.  Use a contents list for guides with subsections and Title
@@ -298,6 +304,8 @@ guide does not introduce a production support SLA.
 [source evaluation]: docs/SOURCES.md
 [testing guide]: docs/TESTING.md
 [verification history]: docs/VERIFICATION.md
+[engineering guidance]: docs/engineering.md
 [release archive]: docs/releases/README.md
-[release notes template]: docs/releases/TEMPLATE.md
+[release record requirements]: docs/releases/TEMPLATE.md
+[release notes template]: https://github.com/Dagitali/engineering/blob/main/templates/releases/python-package.md
 [test layout]: tests/README.md

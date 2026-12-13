@@ -157,6 +157,9 @@ the [agent instructions].
 
 ## Documentation
 
+Use [engineering guidance], the [Release playbook] and [Testing guide] for reusable procedures.
+Local commands and authorization remain in the [contributing guide].
+
 Use the [Documentation index] to choose a maintained guide.  The [source evaluation],
 [shared dbt setup] and [archive replay] explain source selection, SQL ownership and recovery.  See
 the [changelog] and [release archive] for version-specific scope and upgrades.  Current package pins
@@ -179,6 +182,9 @@ belong in committed metadata rather than copied setup policy.
 [archive replay]: docs/REPLAY.md
 [shared dbt setup]: docs/SHARED_DBT.md
 [source evaluation]: docs/SOURCES.md
+[engineering guidance]: docs/engineering.md
 [release archive]: docs/releases/README.md
 [uv]: https://docs.astral.sh/uv/
+[Release playbook]: https://github.com/Dagitali/engineering/blob/main/playbooks/release.md
+[Testing guide]: https://github.com/Dagitali/engineering/blob/main/testing/python.md
 [test layout]: tests/README.md

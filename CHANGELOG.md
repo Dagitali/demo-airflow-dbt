@@ -33,6 +33,8 @@ No additional changes recorded.
 Prepared patch candidate; no tag or publication is created by this entry.  See the
 [v0.2.2 release record].
 
+- Link shared Engineering release/testing procedures and the blank release template as in Popo;
+  retain project-owned record requirements and remove stale routing/settings claims from readiness.
 - Add a source-verified configuration reference and Popo-compatible configuration, routing and
   release-checklist navigation without changing application settings.
 - Centralize release policy and contributor procedures at Popo-compatible anchors; retain the
