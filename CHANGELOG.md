@@ -33,6 +33,8 @@ No additional changes recorded.
 Prepared patch candidate; no tag or publication is created by this entry.  See the
 [v0.2.2 release record].
 
+- Standardize overview, agent, architecture and historical release-record organization with Popo;
+  retain old heading anchors and historical evidence while linking canonical procedures.
 - Align reusable support, security, documentation and release guidance with Popo; preserve scenario
   contracts, historical evidence and explicit GitFlow authorization boundaries.
 - Reuse equivalent reference-link labels and destination ordering, with shared release-evidence
@@ -106,7 +108,7 @@ This entry describes a prepared candidate, not an existing tag or publication.  
 
 These notes were already present in the v0.1.4 tag.  They are retained as the historical baseline
 and are not newly introduced by 0.1.5.  See the [historical tag records][reading guide] for
-version-specific scope and original tag/metadata evidence.
+version-specific scope and original tag/metadata evidence in the [release notes archive].
 
 - Reject stale locks and keep validation commands free of environment syncing.
 - Serialize checks before smoke, honor alternate hook environments, and parse Markdown headings
@@ -121,6 +123,7 @@ version-specific scope and original tag/metadata evidence.
 - Add pinned local guardrails and typed NumPy ingestion contracts.
 - Enforce offline CI, dependency updates and shared contract drift checks.
 
+[release notes archive]: docs/releases/README.md
 [reading guide]: docs/releases/README.md#reading-the-records
 [release preparation]: docs/releases/v0.1.5.md
 [v0.2.1 release record]: docs/releases/v0.2.1.md

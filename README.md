@@ -22,22 +22,39 @@ Newark (KEWR).  Python ingestion, DuckDB, dbt and Airflow.  Shared SQL and compa
 contracts, fixtures and common tests across the orchestration demos.  No corporate travel records or
 actual delay claims.  No cloud account or API key required.
 
-- [Quick Start](#quick-start)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Quickstart](#quickstart)
 - [Orchestrator](#orchestrator)
 - [Incremental Processing and Recovery](#incremental-processing-and-recovery)
-- [Standards and Further Reading](#standards-and-further-reading)
-- [Contributing and License](#contributing-and-license)
-- [Quality and Shared Contracts](#quality-and-shared-contracts)
-- [Example Data Flow](#example-data-flow)
+- [Architecture](#architecture)
+- [Development](#development)
+- [License](#license)
+- [Contributing](#contributing)
+- [Documentation](#documentation)
 
-## Quick Start
+## Requirements
 
 Prerequisite: [uv] and Python 3.13 (uv can provision it).  Run commands from this repository root.
 Source checkout is the supported execution layout: dbt models and fixtures are repository assets,
 not wheel package resources.
 
+## Installation
+
 ```sh
 make install
+make hooks
+```
+
+Hook installation is optional.  Run it from a shell with `uv` on PATH to capture the selected
+Python environment and `uv` directory for GUI Git commands.  After pulling dependency changes,
+rerun `make install` before validation; Git does not install ignored generated dependencies.
+
+<a id="quick-start"></a>
+
+## Quickstart
+
+```sh
 make demo
 make test
 make lint
@@ -88,27 +105,9 @@ the same date: use separate `TRAVEL_WAREHOUSE` paths when comparing them.  Audit
 successful replays; fact counts remain stable.  Tests use temporary warehouses and include actual
 dbt builds, corrections, deletion reconciliation, failures and multi-day preservation.
 
-## Standards and Further Reading
+<a id="example-data-flow"></a>
 
-Use the [Documentation index] for maintained user and contributor guides.  [Architecture] explains
-reusable component ownership; the [scenario walkthrough] and [source evaluation] explain weather
-units and metric interpretation.  [shared dbt setup] and [archive replay] cover package ownership
-and recovery.
-
-See [release archive] for version-specific scope and upgrades.  After pulling changes, run
-`make install` before `make check`: Git does not install ignored generated dependencies.  Current
-package pins belong in committed metadata, not copied setup policy.
-
-## Contributing and License
-
-See the [contributing guide], [security policy], [support guide], [changelog] and [MIT License].
-Use the [agent instructions] for automated contributions and the [Workflow map] for CI ownership.
-
-## Quality and Shared Contracts
-
-Run `make check-pre-push` for the complete offline gate.  See [release policy].
-
-## Example Data Flow
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -121,6 +120,38 @@ flowchart LR
 The fixture produces 4 observations per airport/day: 2 elevated, 1 unknown and 1 normal.  The
 elevated observation percentage is 50%; it is not a flight-delay rate.  `make demo` demonstrates one
 day and `make backfill` demonstrates two.
+
+See [Architecture] for reusable component ownership and the [scenario walkthrough] for data grain,
+units and interpretation.  The [shared dbt setup] owns the external SQL integration contract.
+
+<a id="quality-and-shared-contracts"></a>
+
+## Development
+
+Run `make check-pre-push` for the complete offline gate and fixture pipeline.  Use the
+[contributing guide] for style and environment selection, the [Workflow map] for automation ownership
+and the [release policy] for candidate validation.  Fixture success does not verify live-source
+access.
+
+<a id="contributing-and-license"></a>
+
+## License
+
+This project uses the [MIT License].
+
+## Contributing
+
+Follow the [contributing guide] for development and review, [support guide] for reproducible reports
+and [security policy] for sensitive findings.  Automated contributors follow the [agent instructions].
+
+<a id="standards-and-further-reading"></a>
+
+## Documentation
+
+Use the [Documentation index] to choose a maintained guide.  The [source evaluation],
+[shared dbt setup] and [archive replay] explain source selection, SQL ownership and recovery.  See
+the [changelog] and [release archive] for version-specific scope and upgrades.  Current package pins
+belong in committed metadata rather than copied setup policy.
 
 [agent instructions]: AGENTS.md
 [Architecture]: ARCHITECTURE.md
