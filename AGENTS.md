@@ -35,6 +35,9 @@ and orchestration separate.  Use the [architecture] and [workflow map] to identi
 
 ## Agent Operating Model
 
+Use the shared [agent workflow] and [task templates] to turn discussion into bounded work.  Apply
+this repository's contracts and commands rather than another project's prerequisites.
+
 Inspect Git status and applicable instructions before editing.  Preserve unrelated changes, staged
 work and user-owned files.  Verify commands against Make and automation against workflow sources.
 Do not stage, commit or push implicitly.  Keep generated environments, warehouses, logs and
@@ -85,6 +88,8 @@ test selection and evidence boundaries, and the [test layout] for discovery and 
 
 ## Git and Automation
 
+Use the [branch-protection guide] for this project's routing and hosted-setting boundaries.
+
 Implement changes on a short-lived feature or bugfix branch, never directly on `main` or `develop`.
 Follow the maintainer's requested branch and review workflow.  When a PR is requested, target
 `develop` unless directed otherwise.  Do not create PRs or release branches merely because release
@@ -92,6 +97,9 @@ preparation is discussed.  Never merge, tag, publish, change visibility or alter
 without explicit authorization.
 
 ## Release Readiness
+
+Apply the shared [release playbook] through this project's release policy and explicit task
+authority.
 
 Use the [release policy] for candidate scope, version consistency, evidence and separately
 authorized GitFlow operations.  Preserve historical tags and distinguish prepared notes from actual
@@ -105,6 +113,8 @@ unfinished checks and actual blockers without treating them as permission to wea
 
 ## Completion Report
 
+Use [learnings] for reusable diagnosis patterns; keep private evidence out of public guidance.
+
 State what changed, where, the commands and outcomes, remaining limitations, and whether changes are
 staged, committed or pushed.  Distinguish local evidence from hosted results.
 
@@ -112,6 +122,11 @@ staged, committed or pushed.  Distinguish local evidence from hosted results.
 [workflow map]: CI-CD-WORKFLOWS.md
 [contributing guide]: CONTRIBUTING.md
 [documentation synchronization guide]: CONTRIBUTING.md#documentation-synchronization
+[branch-protection guide]: CONTRIBUTING.md#protected-branches-and-pr-routing
 [release policy]: CONTRIBUTING.md#release-policy
 [testing guide]: docs/TESTING.md
+[agent workflow]: https://github.com/Dagitali/engineering/blob/main/development/agent-assisted-workflow.md
+[learnings]: https://github.com/Dagitali/engineering/blob/main/learnings/python-and-repository-tooling.md
+[release playbook]: https://github.com/Dagitali/engineering/blob/main/playbooks/release.md
+[task templates]: https://github.com/Dagitali/engineering/blob/main/templates/development-task.md
 [test layout]: tests/README.md

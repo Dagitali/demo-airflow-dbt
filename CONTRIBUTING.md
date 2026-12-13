@@ -55,6 +55,10 @@ authorization rules.
 
 ### Development Setup
 
+Use the shared [onboarding procedure] for orientation, then follow the actual Python/dbt setup
+below.  Prerequisites stated for the documentation repository do not replace this application's
+requirements.
+
 Run `make install` followed by `make hooks` from a shell with `uv` on PATH.  The installer captures
 the selected environment's tool directory and the discovered `uv` directory in both generated hooks.
 GUI Git commits then work without shell activation or an inherited `uv` search path.  Installation
@@ -97,6 +101,9 @@ normal gate and local commit checks.
 
 ## Protected Branches and PR Routing
 
+Use [shared branch protection] for general review considerations.  This section and actual hosted
+rules own the project's branches, checks and authorized integration route.
+
 Start verb-oriented `feature/...` or `bugfix/...` branches from `develop`; never implement changes
 on a long-running integration branch.  Follow maintainer instructions for review and integration.
 When a PR is requested, target `develop`; stacked work may target the preceding feature branch until
@@ -109,6 +116,8 @@ a checked-in file does not prove enforcement or establish an exception for a loc
 Follow the authorized workflow and report a conflict instead of changing settings implicitly.
 
 ## Public API and Type Checking
+
+Review the [design guidance] for interface, data and configuration boundaries alongside typing.
 
 Use single quotes, 88-character Python lines and NumPy-style public docstrings with 79-character
 documentation lines.  Describe parameters, return values, exceptions, UTC dates, units and side
@@ -142,6 +151,9 @@ and inline code identifiers.  Code-block comments are not headings.  Keep local 
 anchors valid after documentation edits.
 
 ### GitHub Automation
+
+The [CI workflow] declares executable jobs.  Use [required-check transitions] when planning a
+context or trigger change; the shared procedure does not authorize a hosted settings update.
 
 `make check` runs lint/format validation, strict core typing, repository policy, Markdown
 heading/link checks, shared-contract parity and unit/integration tests.  `make check-pre-push` then
@@ -183,6 +195,9 @@ selection and recording results.  Default tests are deterministic and use local 
 setup, advisory checks and live-source operations have distinct network requirements.
 
 ### Release Preparation
+
+Use [Python release guidance] for compatibility review, applying only the supported source-checkout
+contract.  Generic artifact examples do not require or establish wheel/sdist publication here.
 
 Use the shared blank template with the project's [release record requirements].  Preserve the local
 section order, source-checkout support and actual evidence boundaries.
@@ -228,6 +243,10 @@ This is a source-checkout demo.  Distribution publishing and automated deploymen
 outside its quality/release contract.
 
 ### Recovery Notes
+
+Use the [repository incident procedure] to identify the exact failing revision, job and first
+meaningful error.  [learnings] records reusable symptom/cause/verification patterns; local commands
+and candidate evidence remain in this repository.
 
 For environment or generated-package drift, inspect the selected environment with `make show-venv`
 and rerun explicit setup before validation.  Retain warehouses and raw archives.  Use the
@@ -285,11 +304,13 @@ guide does not introduce a production support SLA.
 
 [branch-protection guide]: #protected-branches-and-pr-routing
 [release policy]: #release-policy
+[CI workflow]: .github/workflows/ci.yml
 [Make guide]: .make/README.md
 [agent instructions]: AGENTS.md
 [architecture]: ARCHITECTURE.md
 [changelog]: CHANGELOG.md
 [workflow map]: CI-CD-WORKFLOWS.md
+[design guidance]: DESIGN.md
 [MIT License]: LICENSE
 [README]: README.md
 [security policy]: SECURITY.md
@@ -307,5 +328,11 @@ guide does not introduce a production support SLA.
 [engineering guidance]: docs/engineering.md
 [release archive]: docs/releases/README.md
 [release record requirements]: docs/releases/TEMPLATE.md
+[onboarding procedure]: https://github.com/Dagitali/engineering/blob/main/development/onboarding.md
+[shared branch protection]: https://github.com/Dagitali/engineering/blob/main/governance/branch-protection.md
+[learnings]: https://github.com/Dagitali/engineering/blob/main/learnings/python-and-repository-tooling.md
+[Python release guidance]: https://github.com/Dagitali/engineering/blob/main/releases/python-packages.md
+[repository incident procedure]: https://github.com/Dagitali/engineering/blob/main/runbooks/repository-ci-incident.md
+[required-check transitions]: https://github.com/Dagitali/engineering/blob/main/runbooks/update-required-checks.md
 [release notes template]: https://github.com/Dagitali/engineering/blob/main/templates/releases/python-package.md
 [test layout]: tests/README.md

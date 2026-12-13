@@ -33,6 +33,8 @@ No additional changes recorded.
 Prepared patch candidate; no tag or publication is created by this entry.  See the
 [v0.2.2 release record].
 
+- Document reusable design constraints and connect verified shared onboarding, task, interface,
+  evidence and CI-incident guidance using Popo-equivalent reference names.
 - Link shared Engineering release/testing procedures and the blank release template as in Popo;
   retain project-owned record requirements and remove stale routing/settings claims from readiness.
 - Add a source-verified configuration reference and Popo-compatible configuration, routing and

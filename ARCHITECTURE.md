@@ -72,6 +72,9 @@ Use the [configuration reference] to distinguish supported settings from source 
 
 ## Change Impact and Sources of Truth
 
+Use the [design guidance] for interface and compatibility constraints before changing ownership or
+execution boundaries.
+
 Review ingestion and storage contracts in `src/travel_demo/`, shared SQL selection in `dbt/` and
 scheduler behavior in `dags/`.  Use the [documentation synchronization guide] to identify affected
 maintained guides and the [testing guide] to select validation.  The [test layout] describes suite
@@ -81,6 +84,7 @@ than duplicating them here.
 [workflow map]: CI-CD-WORKFLOWS.md
 [documentation synchronization guide]: CONTRIBUTING.md#documentation-synchronization
 [release policy]: CONTRIBUTING.md#release-policy
+[design guidance]: DESIGN.md
 [security policy]: SECURITY.md
 [scenario walkthrough]: docs/ARCHITECTURE.md
 [configuration reference]: docs/CONFIGURATION.md

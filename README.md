@@ -157,6 +157,10 @@ the [agent instructions].
 
 ## Documentation
 
+Use [Design] for reusable constraints and compatibility tradeoffs alongside [Architecture].
+[Developer onboarding], [Learnings] and [References] provide shared orientation and background;
+apply the prerequisites and commands in this project's [contributing guide].
+
 Use [engineering guidance], the [Release playbook] and [Testing guide] for reusable procedures.
 Local commands and authorization remain in the [contributing guide].
 
@@ -173,6 +177,7 @@ belong in committed metadata rather than copied setup policy.
 [Branch protection]: CONTRIBUTING.md#protected-branches-and-pr-routing
 [release policy]: CONTRIBUTING.md#release-policy
 [Release checklist]: CONTRIBUTING.md#release-preparation
+[Design]: DESIGN.md
 [MIT License]: LICENSE
 [security policy]: SECURITY.md
 [support guide]: SUPPORT.md
@@ -185,6 +190,9 @@ belong in committed metadata rather than copied setup policy.
 [engineering guidance]: docs/engineering.md
 [release archive]: docs/releases/README.md
 [uv]: https://docs.astral.sh/uv/
+[References]: https://github.com/Dagitali/engineering/blob/main/REFERENCES.md
+[Developer onboarding]: https://github.com/Dagitali/engineering/blob/main/development/onboarding.md
+[Learnings]: https://github.com/Dagitali/engineering/blob/main/learnings/python-and-repository-tooling.md
 [Release playbook]: https://github.com/Dagitali/engineering/blob/main/playbooks/release.md
 [Testing guide]: https://github.com/Dagitali/engineering/blob/main/testing/python.md
 [test layout]: tests/README.md
