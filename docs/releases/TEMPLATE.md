@@ -69,5 +69,5 @@ tagging and publication remain separately authorized operations.
 
 Record material limits and reviewed follow-up work without promising unimplemented features.
 
-[release policy]: ../PUBLICATION.md
+[release policy]: ../../CONTRIBUTING.md#release-policy
 [evidence boundaries]: README.md#evidence-boundaries
