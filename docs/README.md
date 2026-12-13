@@ -22,6 +22,7 @@ revisions.
 - [Validate Documentation](#validate-documentation)
 - [Guides](#guides)
 - [Topic Indexes](#topic-indexes)
+  - [Shared Procedures](#shared-procedures)
 - [Related Repository Documents](#related-repository-documents)
 
 ## Document Scope
@@ -74,6 +75,20 @@ Follow [Documentation synchronization] when commands or contracts change.
 | Find help or report an issue | [support guide] |
 | Report a sensitive vulnerability | [security policy] |
 
+### Shared Procedures
+
+Use these verified shared sources with the local contributor requirements and commands:
+
+| Task | Guide |
+| --- | --- |
+| Orient contributors | [Development documentation], [Developer onboarding] and [Contributing] |
+| Scope work for a human or coding agent | [agent workflow] and [task templates] |
+| Review an interface or compatibility change | [Interface evolution] and [Change management] |
+| Diagnose a repository/CI failure | [Incident response] |
+| Plan a required-check transition | [Update required checks] |
+| Support a material technical claim | [Evidence inventory template] |
+| Understand reusable design constraints | [Design guidance] |
+
 ## Related Repository Documents
 
 Keep one maintained explanation for each procedure and link to it from entry points.  The
@@ -90,6 +105,7 @@ installation guide or a live hosted-settings audit.
 [Documentation synchronization]: ../CONTRIBUTING.md#documentation-synchronization
 [Branch protection]: ../CONTRIBUTING.md#protected-branches-and-pr-routing
 [release policy]: ../CONTRIBUTING.md#release-policy
+[Design guidance]: ../DESIGN.md
 [Project overview]: ../README.md
 [Quick Start]: ../README.md#quick-start
 [security policy]: ../SECURITY.md
@@ -105,6 +121,15 @@ installation guide or a live hosted-settings audit.
 [project testing guide]: TESTING.md
 [verification history]: VERIFICATION.md
 [engineering guidance]: engineering.md
+[Development documentation]: https://github.com/Dagitali/engineering/blob/main/development/README.md
+[agent workflow]: https://github.com/Dagitali/engineering/blob/main/development/agent-assisted-workflow.md
+[Developer onboarding]: https://github.com/Dagitali/engineering/blob/main/development/onboarding.md
+[Interface evolution]: https://github.com/Dagitali/engineering/blob/main/interfaces/evolution-checklist.md
+[Change management]: https://github.com/Dagitali/engineering/blob/main/playbooks/change-management.md
 [Release playbook]: https://github.com/Dagitali/engineering/blob/main/playbooks/release.md
+[Incident response]: https://github.com/Dagitali/engineering/blob/main/runbooks/repository-ci-incident.md
+[Update required checks]: https://github.com/Dagitali/engineering/blob/main/runbooks/update-required-checks.md
+[task templates]: https://github.com/Dagitali/engineering/blob/main/templates/development-task.md
+[Evidence inventory template]: https://github.com/Dagitali/engineering/blob/main/templates/evidence-inventory.md
 [Testing guide]: https://github.com/Dagitali/engineering/blob/main/testing/python.md
 [release archive]: releases/README.md
