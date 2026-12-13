@@ -21,7 +21,7 @@
     "scripts/check_supply_chain.py": "50c6f10e075cdf45e715d44a7cf3b6fb670c8640039f372d429a1a8c5083171d",
     "tests/unit/test_supply_chain.py": "4b7cf311290bcefc7b3443991bcda05a7456a13666bcc6742c04937609091792",
     ".github/workflows/dependencies.yml": "ae4f4f7c1c4a18115ab0c64a5f3e97b3b40d5dba3438c4c4cc1dbd436df736ea",
-    "docs/DEPENDENCIES.md": "9180a925e394e575dd0198b70b7e0ecfd9a574f6fab3580ed6bbcacee36b2014",
+    "docs/DEPENDENCIES.md": "59ae1d138a25ba819c242e991b51181277de0e6acd7abd75613d620a8abf5d68",
     "tests/integration/test_dbt.py": "637327f8c438145e69737c56f84580c1a27730efaf69ca313aedee98f0f00717",
     "tests/integration/test_recovery.py": "4eb1389a17b9a89286c0ea5e4d6c8bd3690143daa0421ee5441a10a635093339",
     "docs/releases/README.md": "80da02a850a01725830021e609784ea42e9cc3a42b289eaa0434bf73747f6c22",
