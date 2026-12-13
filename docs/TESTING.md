@@ -51,11 +51,11 @@ current test results to historical tags.
 Markdown checks validate local links and heading conventions, not prose accuracy or external URL
 availability.  Hashes detect recorded-byte drift, not publisher identity.  Independent consumer
 manifests do not prove cross-repository parity; compare reviewed reference checkouts as described in
-[publication policy].  Fixture success does not verify live API availability, production readiness
-or hosted branch protections.
+[release policy].  Fixture success does not verify live API availability, production readiness or
+hosted branch protections.
 
 [workflow map]: ../CI-CD-WORKFLOWS.md
 [contributing guide]: ../CONTRIBUTING.md
-[publication policy]: PUBLICATION.md#shared-contracts
+[release policy]: PUBLICATION.md#shared-contracts
 [verification history]: VERIFICATION.md
 [release notes template]: releases/TEMPLATE.md

@@ -4,7 +4,7 @@ demo-airflow-dbt/docs
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-Publication and CI Policy.
+Quality gates, GitFlow authorization, and publication safeguards.
 
 Maintainer Notes
 - Verify behavior against executable sources before updating this guide.
@@ -44,8 +44,8 @@ REFERENCE_PROJECT=/absolute/path/to/reviewed-reference
 .venv/bin/python -m travel_demo.parity --reference "$REFERENCE_PROJECT"
 ```
 
-Intentional shared changes must update all implementations and manifests through reviewed PRs.  Do
-not regenerate hashes to suppress unexplained drift.
+Intentional shared changes must update the affected implementations and manifests through the
+maintainer-authorized review process.  Do not regenerate hashes to suppress unexplained drift.
 
 ## Environments and Hooks
 
@@ -55,43 +55,45 @@ hook installation; validation must use installed tools without implicit synchron
 
 ## Maintainer Checklist
 
-- Review feature PRs into develop, then review release integration into main.
+- Review feature and bugfix changes into `develop` before authorizing release integration.
 - Confirm license, current default-branch docs and relevant hosted CI results.
 - Verify supported branch protections, required checks and review rules.
 - Verify private vulnerability reporting and maintainer notification delivery.
 - Review tracked content and history for unintended private material.
 - Change visibility only after explicit approval; no Make target publishes.
 
-The repository is public. `config/branch-protection.json` defines the intended main/develop
-protection policy: pull requests, up-to-date local-pipeline/bootstrap checks, resolved conversations
-and administrator enforcement, with force pushes and deletion disabled. It requires zero formal
-approving reviews under the sole-maintainer policy; maintainer review and explicit authorization
-still govern integration. A PR author cannot supply their own independent approval.
+Treat `config/branch-protection.json` as a policy declaration, not proof of live enforcement.
+Before integration, inspect the actual branch rules, required checks, review requirements and
+administrator bypass behavior.  Confirm that the authorized GitFlow workflow is supported rather
+than inferring it from a configuration file or an earlier settings snapshot.
 
-This proposal was applied and verified through GitHub on 2026-12-12, alongside private vulnerability
-reporting. Recheck the live settings before release; JSON alone does not prove hosted enforcement.
-The private-plan restrictions observed on 2026-12-02 are historical. See [security policy] for the
-reporting route and notification responsibilities, and [verification history] for dated evidence.
+Use the [security policy] for private reporting and notification responsibilities, and
+[verification history] for dated observations.  Past results describe their revision and time; they
+do not establish the current hosted configuration.
 
 This is a source-checkout demo.  Distribution publishing and automated deployment are intentionally
 outside its quality/release contract.
 
 ## GitFlow Release Preparation
 
-Start `release/MAJOR.MINOR.PATCH` from the reviewed develop baseline and open a release PR into
-main.  Keep release-branch changes limited to approved fixes, version consistency, final
-changelog/release notes and evidence.  Use the [release archive] and [release notes template] for
-candidate-specific scope.  Features belong in reviewed feature PRs into develop.
+Create `release/MAJOR.MINOR.PATCH` from the reviewed `develop` baseline only after the maintainer
+explicitly authorizes a release candidate.  Preparing documentation or fixing a bug does not imply
+that authorization.  Keep release-branch changes limited to approved fixes, version consistency,
+final changelog/release notes and evidence.  Features and routine fixes belong on their own branches
+into `develop`.  Use the [release archive] and [release notes template] for candidate-specific
+scope.
 
 Prepare versioned notes in final release form, with an explicit date, upgrade instructions and
 operating boundaries.  This editorial convention does not create a Git tag, GitHub release or
 deployed artifact.  Run the full gate, fixture smoke, fresh-clone bootstrap and current dependency
 audit against the release revision.
 
-Review and successful CI do not authorize merging, tagging, publication or a visibility change.
-Each action requires explicit maintainer authorization.  After an authorized main integration,
-synchronize the approved release changes back into develop through a reviewed PR.  Do not finish the
-GitFlow release or create a tag while the candidate is awaiting review.
+Review and successful CI do not authorize integration, tagging, publication or a visibility change.
+Follow the maintainer-authorized GitFlow path: use release PRs when requested, or the configured
+local GitFlow finish workflow when explicitly authorized.  Local finishing integrates the reviewed
+release into `main` and `develop` and creates its annotated tag; inspect those results before
+pushing.  GitHub publication remains a separate action.  Never run finish commands while candidate
+review or release authorization is pending.
 
 [environment and hook instructions]: ../CONTRIBUTING.md#locked-validation-and-alternate-environments
 [security policy]: ../SECURITY.md

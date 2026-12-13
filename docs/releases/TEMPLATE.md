@@ -56,7 +56,8 @@ State supported execution layout and platform boundaries without inheriting upst
 ## Validation
 
 Record revision, date, commands and completed local/hosted outcomes.  Identify pending checks and
-link evidence.  Do not reuse results from another revision or imply advisory results are permanent.
+link evidence.  Follow the [evidence boundaries]; do not reuse results from another revision or
+imply advisory results are permanent.
 
 ## Deployment and Rollback
 
@@ -69,3 +70,4 @@ tagging and publication remain separately authorized operations.
 Record material limits and reviewed follow-up work without promising unimplemented features.
 
 [release policy]: ../PUBLICATION.md
+[evidence boundaries]: README.md#evidence-boundaries

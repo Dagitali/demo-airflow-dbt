@@ -4,7 +4,7 @@ demo-airflow-dbt/docs/releases
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-Release Notes Archive.
+Release navigation, historical evidence, and archive maintenance.
 
 Maintainer Notes
 - Verify behavior against executable sources before updating this guide.
@@ -21,9 +21,16 @@ Release-aligned records preserve scope, compatibility and evidence for specific 
 - [0.1 Series](#01-series)
 - [Initial Scaffold](#initial-scaffold)
 - [Reading the Records](#reading-the-records)
+  - [Evidence Boundaries](#evidence-boundaries)
+  - [Release Operations](#release-operations)
 - [Maintaining the Archive](#maintaining-the-archive)
 
 ## 0.2 Series
+
+- [v0.2.2] — planned, prepared 2026-12-13: Documentation alignment, restored release history and
+  consistent patch-version metadata; untagged candidate on the existing feature branch.
+- [v0.2.1] — 2026-12-13: Pinned CI setup action update; retrospective record preserves the original
+  metadata discrepancy and historical evidence limits.
 
 - [v0.2.0] — 2026-12-12: Shared dbt ownership, writer locking and verified offline replay;
   final-form release record with upgrade instructions and operating boundaries.  Tagging and GitHub
@@ -45,12 +52,22 @@ Release-aligned records preserve scope, compatibility and evidence for specific 
 
 ## Reading the Records
 
+### Evidence Boundaries
+
 Records v0.0.0 through v0.1.4 were reconstructed from existing annotated tags and commit diffs.
 Each retains the tag timestamp, immutable target, original metadata and evidence limits.  Index
 dates use the verified America/New_York tag dates stated in those records; tag timestamps are not
 publication dates.  The v0.1.5 and v0.1.6 records retain preparation wording and do not establish
 later tag or publication status.  Final-form release prose likewise creates no artifact.
 Current-checkout validation is never evidence that an old tag passed the same checks.
+
+### Release Operations
+
+The [release policy] owns validation, integration and publication safeguards.  Documentation changes
+do not authorize creating a release branch, finishing GitFlow, tagging, publication or hosted
+settings changes.  Preserve existing tags; versioned recovery sections describe only the
+release-specific effects and rollback considerations.  Current workflow declarations describe
+intended automation rather than evidence that a release operation occurred.
 
 ## Maintaining the Archive
 
@@ -60,7 +77,7 @@ Current-checkout validation is never evidence that an old tag passed the same ch
    evidence.
 4. Preserve historical facts.  Correct factual errors with provenance rather than silently importing
    current behavior into old records.
-5. Run `make docs-check` and complete the separate release gates in publication policy.
+5. Run `make docs-check` and complete the separate gates in the [release policy].
 
 No workflow automatically publishes these records.  Keep any separately authorized published notes
 consistent with the reviewed record.  Changes after a prepared candidate belong in `Unreleased`
@@ -78,3 +95,5 @@ until the next candidate scope is agreed.
 [v0.1.5]: v0.1.5.md
 [v0.1.6]: v0.1.6.md
 [v0.2.0]: v0.2.0.md
+[v0.2.1]: v0.2.1.md
+[v0.2.2]: v0.2.2.md

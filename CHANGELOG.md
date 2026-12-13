@@ -14,6 +14,8 @@ Maintainer Notes
 # Changelog
 
 - [Unreleased](#unreleased)
+- [\[0.2.2\] - 2026-12-13](#022---2026-12-13)
+- [\[0.2.1\] - 2026-12-13](#021---2026-12-13)
 - [\[0.2.0\] - 2026-12-12](#020---2026-12-12)
 - [\[0.1.6\] - 2026-12-09](#016---2026-12-09)
 - [\[0.1.5\] - 2026-12-09](#015---2026-12-09)
@@ -25,6 +27,28 @@ Maintainer Notes
 ## Unreleased
 
 No additional changes recorded.
+
+## [0.2.2] - 2026-12-13
+
+Prepared patch candidate; no tag or publication is created by this entry.  See the
+[v0.2.2 release record].
+
+- Align reusable support, security, documentation and release guidance with Popo; preserve scenario
+  contracts, historical evidence and explicit GitFlow authorization boundaries.
+- Reuse equivalent reference-link labels and destination ordering, with shared release-evidence
+  guidance linked from versioned records.
+- Capture the discovered `uv` directory in generated Git hooks so GUI commits can run lock checks;
+  verify minimal-PATH commits, quoted paths and missing-tool setup errors.
+- Restore the missing v0.2.1 release record and changelog/archive entries using verified tag
+  history.
+- Align Python, editable-lock and consumer dbt version metadata at 0.2.2; preserve dependency pins.
+
+## [0.2.1] - 2026-12-13
+
+- Update the pinned GitHub Actions `astral-sh/setup-uv` revision from 10.4.0 to 10.4.2 and refresh
+  the reviewed workflow hash.
+- Historical tag retains Python/dbt metadata 0.2.0; this retrospective entry does not alter the tag
+  or assert historical validation.  See the [v0.2.1 release record].
 
 ## [0.2.0] - 2026-12-12
 
@@ -99,3 +123,5 @@ version-specific scope and original tag/metadata evidence.
 
 [reading guide]: docs/releases/README.md#reading-the-records
 [release preparation]: docs/releases/v0.1.5.md
+[v0.2.1 release record]: docs/releases/v0.2.1.md
+[v0.2.2 release record]: docs/releases/v0.2.2.md

@@ -4,7 +4,7 @@ demo-airflow-dbt
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-Support.
+Help channels, supported interfaces, and maintenance expectations.
 
 Maintainer Notes
 - Verify behavior against executable sources before updating this guide.
@@ -13,29 +13,55 @@ Maintainer Notes
 
 # Support
 
-This educational demo has no production support SLA.  Use repository issues for reproducible bugs,
-feature requests and documentation corrections.  Use the [security policy] for sensitive
-vulnerabilities; do not put credentials or private records in issues.
+- [Support Boundary](#support-boundary)
+  - [Supported Surface](#supported-surface)
+  - [Supported Versions](#supported-versions)
+- [Where to Get Help](#where-to-get-help)
+- [What to Include](#what-to-include)
+- [Maintenance Expectations](#maintenance-expectations)
 
-- [Before Reporting](#before-reporting)
-- [Useful Reproduction Details](#useful-reproduction-details)
+## Support Boundary
 
-## Before Reporting
+### Supported Surface
 
-Read the [documentation index] and [release archive].  After pulling dependency changes, run
-`make install` before validation: a Git pull does not install generated dbt packages.  Check the
-[testing guide] for gate selection.
+The supported execution layout is a source checkout with the documented CLI, Make targets and
+orchestrator entry points.  Internal Python modules and generated dependency files are not a stable
+extension API.  See the [README] and [documentation index] for usage and operating limits.
 
-## Useful Reproduction Details
+### Supported Versions
 
-Include the revision, operating system, Python version, selected environment, exact command and
-redacted error.  Prefer the committed synthetic fixtures and a temporary warehouse.  Distinguish
-local results from hosted CI and live-source availability.  Attach no warehouse files, raw live
-responses, credentials or employee/expense records.  The [issue template] provides a starting point;
-public issues are visible to everyone. Use the [security policy] for sensitive reports.
+`pyproject.toml` declares Python and dependency requirements; `uv.lock` records the selected
+versions.  The [release archive] preserves version-specific scope.  A passing local check does not
+establish compatibility with every platform or promise maintenance of older releases.
 
-[issue template]: .github/ISSUE_TEMPLATE/bug_report.md
+## Where to Get Help
+
+Read the [README], [documentation index] and [release archive] before reporting a problem.  After
+pulling dependency changes, run `make install` before validation: Git does not install generated
+dependencies.  The [testing guide] explains gate selection.
+
+Use the [issue forms] for reproducible bugs, concrete feature requests or documentation corrections.
+Follow the [security policy] for sensitive vulnerabilities; request a private channel before
+sharing confidential evidence.
+
+## What to Include
+
+Provide the version or revision, operating system, Python version, selected environment, exact
+command, expected behavior and redacted error.  Prefer committed synthetic fixtures and a temporary
+warehouse.  Distinguish local results from hosted CI and live-source availability.  Attach no
+warehouse files, raw live responses, credentials, personal information or confidential records.
+
+## Maintenance Expectations
+
+This educational project has no production support SLA.  Documentation does not promise a response
+deadline, backport window or stable-release support period.  Review compatibility changes before
+updating a pinned revision.  The [release policy] distinguishes validation, integration, tagging and
+optional publication; each remains a separately authorized operation.
+
+[README]: README.md
 [security policy]: SECURITY.md
+[release policy]: docs/PUBLICATION.md
 [documentation index]: docs/README.md
 [testing guide]: docs/TESTING.md
 [release archive]: docs/releases/README.md
+[issue forms]: https://github.com/Dagitali/demo-airflow-dbt/issues/new/choose

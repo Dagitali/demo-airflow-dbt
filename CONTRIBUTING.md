@@ -4,14 +4,14 @@ demo-airflow-dbt
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-Contributing.
+Development conventions, validation, and documentation responsibilities.
 
 Maintainer Notes
 - Verify behavior against executable sources before updating this guide.
 - Link canonical procedures; retain explicit support and authorization boundaries.
 -->
 
-# Contributing
+# Contributing Guidelines
 
 Use Python 3.13 and uv.  This is a source-checkout demo, not a supported wheel.  Run `make install`,
 `make lint`, and `make test` from the repository root.  Use synthetic fixtures for offline work;
@@ -26,16 +26,18 @@ environments, or logs.
 - [Make Architecture](#make-architecture)
 - [Locked Validation and Alternate Environments](#locked-validation-and-alternate-environments)
 - [Dependency Updates and Audit](#dependency-updates-and-audit)
-- [Documentation Style](#documentation-style)
-- [Documentation Synchronization](#documentation-synchronization)
+- [Documentation](#documentation)
+  - [Documentation Style](#documentation-style)
+  - [Documentation Synchronization](#documentation-synchronization)
 
 ## Branches and Review
 
-Create verb-oriented `feature/...` branches from `develop` and open pull requests back to `develop`.
-Release integration into `main` requires maintainer review.  For stacked changes, target the
-preceding feature branch until it merges, then retarget the dependent PR to `develop`.  Use
-Conventional Commit subjects.  No merge, visibility change, tag, release, or deployment is implicit
-in a PR.
+Start verb-oriented `feature/...` or `bugfix/...` branches from `develop`; never implement changes
+on a long-running integration branch.  Follow maintainer instructions for review and integration.
+When a PR is requested, target `develop`; stacked work may target the preceding feature branch until
+it merges.  Do not create a PR or release branch merely because release preparation is discussed.
+Use Conventional Commit subjects.  Integration, tagging, publication and deployment each require
+explicit authorization.  See the [release policy] for the GitFlow release boundary.
 
 ## Python and Documentation
 
@@ -43,7 +45,7 @@ Use single quotes, 88-character Python lines and NumPy-style public docstrings w
 documentation lines.  Describe parameters, return values, exceptions, UTC dates, units and side
 effects.  Keep runtime metadata in `pyproject.toml`.  Keep README commands synchronized with Make
 and CI.  Shared contracts must match the sibling demos; orchestration details may differ.  Record
-user-visible changes in CHANGELOG.md and verification with dated evidence.
+user-visible changes in the [changelog] and verification with dated evidence.
 
 ## Data Interpretation
 
@@ -72,10 +74,15 @@ anchors valid after documentation edits.
 
 ## Fresh-Clone and Hook Validation
 
-Run `make install` followed by `make hooks`.  The installer adds the clone's locked tool directory
-to each generated hook's PATH.  Ordinary Git commits then work without activating the virtual
-environment.  Reinstall hooks if you move the clone.  The generated files live under Git metadata
-and are not committed.
+Run `make install` followed by `make hooks` from a shell with `uv` on PATH.  The installer captures
+the selected environment's tool directory and the discovered `uv` directory in both generated hooks.
+GUI Git commits then work without shell activation or an inherited `uv` search path.  Installation
+fails before replacing hooks if `uv` is unavailable.  Reinstall hooks after moving the clone,
+selected environment or `uv` executable.  Generated hooks live under Git metadata and are not
+committed.
+
+Bootstrap verification exercises ordinary Git commits with a minimal GUI-style PATH in both default
+and alternate environments.  Unit tests cover quoted tool paths and missing-`uv` setup errors.
 
 Use `make test-unit` for isolated contracts/CLI tests and `make test-integration` for local
 database/dbt integration.  `make check-pre-push` adds the actual fixture pipeline.  Runtime tests
@@ -114,7 +121,9 @@ must pass the full gate and real fixture smoke; expanding a major-version range 
 establish API compatibility.  The connection execute/fetch API supports the current DuckDB 2 lock
 and the declared 1.x range.  See [dependency policy] for advisory checks and exclusions.
 
-## Documentation Style
+## Documentation
+
+### Documentation Style
 
 Use a file-overview HTML comment naming the file, project/path, purpose and maintainer notes.  Keep
 issue-template YAML frontmatter first.  Use a contents list for guides with subsections and Title
@@ -130,7 +139,7 @@ and interpretation in the scenario guides.  Do not copy Popo’s package-publica
 or governance promises into this demo.  Use the [documentation index] to find the canonical guide
 for a task.
 
-## Documentation Synchronization
+### Documentation Synchronization
 
 | Claim | Source of Truth | Guides to Review |
 | --- | --- | --- |
@@ -147,14 +156,17 @@ canonical explanations instead of copying procedures into release records or age
 Preserve historical evidence and distinguish it from current claims.  Workflow files describe
 intended automation, not proof of hosted configuration.  Documentation work does not authorize
 changes to implementation, permissions, publication or repository settings.  Run `make docs-check`
-and review accuracy, external links and private content separately.
+and review accuracy, external links and private content separately.  Use the [support guide] for
+reporting boundaries and the [MIT License] for license terms.
 
 [Make guide]: .make/README.md
 [architecture]: ARCHITECTURE.md
 [changelog]: CHANGELOG.md
 [workflow map]: CI-CD-WORKFLOWS.md
+[MIT License]: LICENSE
 [README]: README.md
 [security policy]: SECURITY.md
+[support guide]: SUPPORT.md
 [scenario walkthrough]: docs/ARCHITECTURE.md
 [dependency policy]: docs/DEPENDENCIES.md
 [release policy]: docs/PUBLICATION.md

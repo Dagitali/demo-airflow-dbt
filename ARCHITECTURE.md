@@ -4,7 +4,7 @@ demo-airflow-dbt
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-Architecture.
+Component ownership, execution flow, and operating boundaries.
 
 Maintainer Notes
 - Verify behavior against executable sources before updating this guide.
@@ -42,7 +42,7 @@ imply a configurable plugin interface.
 
 Stage immutable inputs before opening the warehouse.  Validate the selected partition before
 mutation, then hold a warehouse-scoped lock across raw replacement and dbt execution.  Raw data and
-its successful-load audit commit together. dbt uses its own transaction, so a failed build requires
+its successful-load audit commit together.  dbt uses its own transaction, so a failed build requires
 a retry for the same date.  [archive replay] documents portable manifests, raw-only recovery,
 checksums and locking boundaries.
 
@@ -52,8 +52,13 @@ DuckDB and advisory locks support cooperating local Linux/macOS writers.  Distri
 network-filesystem guarantees and atomic reader publication across raw and dbt are outside the
 contract.  This repository supports source-checkout execution rather than wheel resources or
 production deployment.  Preserve these boundaries when reusing the architecture for another
-analytics scenario; source-specific units, grain and metrics require their own validation.
+analytics scenario; source-specific units, grain and metrics require their own validation.  The
+[security policy] describes execution responsibilities, the [workflow map] owns automation
+boundaries and the [release policy] owns delivery safeguards.
 
+[workflow map]: CI-CD-WORKFLOWS.md
+[security policy]: SECURITY.md
 [scenario walkthrough]: docs/ARCHITECTURE.md
+[release policy]: docs/PUBLICATION.md
 [archive replay]: docs/REPLAY.md
 [shared dbt setup]: docs/SHARED_DBT.md

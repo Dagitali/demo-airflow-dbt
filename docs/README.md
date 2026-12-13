@@ -4,7 +4,7 @@ demo-airflow-dbt/docs
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-Documentation.
+Navigation for maintained user, contributor, and release documentation.
 
 Maintainer Notes
 - Verify behavior against executable sources before updating this guide.
@@ -17,9 +17,30 @@ Start with the [Project overview], then choose the guide for your task.  Current
 this checkout; [verification history] and [release archive] preserve evidence for specific
 revisions.
 
+- [Document Scope](#document-scope)
+- [Start Here](#start-here)
+- [Validate Documentation](#validate-documentation)
 - [User Guides](#user-guides)
 - [Contributor and Maintainer Guides](#contributor-and-maintainer-guides)
 - [Documentation Ownership](#documentation-ownership)
+
+## Document Scope
+
+Root Markdown provides project-wide entry points; this directory contains operating guides and
+versioned evidence.  Keep reusable procedures separate from scenario-specific units, fixtures and
+metrics.  The [Agent instructions] and [Contributing] describe contributor obligations.
+
+## Start Here
+
+Use the [Project overview] for installation and execution, the [architecture] for component
+ownership and the [release archive] with the [Changelog] for version-specific changes.  Choose the
+guide for your task below.
+
+## Validate Documentation
+
+Run `make docs-check` after editing Markdown.  It checks local destinations, anchors and heading
+capitalization; review prose accuracy, external references and confidential content separately.
+Follow [Documentation synchronization] when commands or contracts change.
 
 ## User Guides
 
@@ -52,7 +73,9 @@ Keep one maintained explanation for each procedure and link to it from entry poi
 changes.  Historical records retain their original scope and evidence limits; they are not an
 installation guide or a live hosted-settings audit.
 
+[Agent instructions]: ../AGENTS.md
 [architecture]: ../ARCHITECTURE.md
+[Changelog]: ../CHANGELOG.md
 [workflow map]: ../CI-CD-WORKFLOWS.md
 [Contributing]: ../CONTRIBUTING.md
 [Documentation synchronization]: ../CONTRIBUTING.md#documentation-synchronization

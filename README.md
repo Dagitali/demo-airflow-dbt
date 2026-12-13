@@ -4,7 +4,7 @@ demo-airflow-dbt
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-Demo Airflow dbt.
+Project overview, local execution, and documentation entry points.
 
 Maintainer Notes
 - Verify behavior against executable sources before updating this guide.
@@ -101,7 +101,8 @@ package pins belong in committed metadata, not copied setup policy.
 
 ## Contributing and License
 
-See [contributing guide], [security policy], [changelog] and the [MIT License].
+See the [contributing guide], [security policy], [support guide], [changelog] and [MIT License].
+Use the [agent instructions] for automated contributions and the [Workflow map] for CI ownership.
 
 ## Quality and Shared Contracts
 
@@ -121,11 +122,14 @@ The fixture produces 4 observations per airport/day: 2 elevated, 1 unknown and 1
 elevated observation percentage is 50%; it is not a flight-delay rate.  `make demo` demonstrates one
 day and `make backfill` demonstrates two.
 
+[agent instructions]: AGENTS.md
 [Architecture]: ARCHITECTURE.md
 [changelog]: CHANGELOG.md
+[Workflow map]: CI-CD-WORKFLOWS.md
 [contributing guide]: CONTRIBUTING.md
 [MIT License]: LICENSE
 [security policy]: SECURITY.md
+[support guide]: SUPPORT.md
 [scenario walkthrough]: docs/ARCHITECTURE.md
 [release policy]: docs/PUBLICATION.md
 [Documentation index]: docs/README.md
