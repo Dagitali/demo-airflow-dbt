@@ -33,6 +33,8 @@ No additional changes recorded.
 Prepared patch candidate; no tag or publication is created by this entry.  See the
 [v0.2.2 release record].
 
+- Standardize release-record navigation to current safeguards and version-specific changelog
+  entries using Popo-equivalent reference names and exact destination ordering.
 - Keep dependency policy independent of mutable pins; preserve the prior tooling snapshot in dated
   verification history and align the remaining supported README navigation with Popo.
 - Document reusable design constraints and connect verified shared onboarding, task, interface,
