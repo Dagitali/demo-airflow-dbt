@@ -72,7 +72,11 @@ intended automation rather than evidence that a release operation occurred.
 ## Maintaining the Archive
 
 1. Copy the template for an agreed candidate and reconcile scope with metadata and the changelog.
-2. Record actual compatibility, upgrade/recovery boundaries, completed checks and pending work.
+2. Use the template's main sections in order: Highlights, Change Scope, Compatibility and
+   Configuration, Support Boundary, Validation, Deployment and Rollback, and Known Limitations and
+   Follow-Up.  Include Breaking Changes and Deprecations under Compatibility and Configuration;
+   retain useful version-specific subsections and keep the contents list aligned.  Record actual
+   upgrade/recovery boundaries, completed checks and pending work.
 3. Add the record here newest first with a verified date and explicit status; do not invent
    evidence.
 4. Preserve historical facts.  Correct factual errors with provenance rather than silently importing
