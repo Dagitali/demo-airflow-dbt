@@ -48,7 +48,8 @@ Automated contributors follow the [agent instructions].
 ## Development Workflow
 
 Make changes on the maintainer-designated short-lived branch, keep the diff focused and run the
-checks appropriate to the edited boundary.  Follow the routing and authorization rules below.
+checks appropriate to the edited boundary.  Use the [branch-protection guide] for routing and
+authorization rules.
 
 <a id="fresh-clone-and-hook-validation"></a>
 
@@ -254,6 +255,7 @@ for a task.
 | Claim | Source of Truth | Guides to Review |
 | --- | --- | --- |
 | Python support, dependencies and version | `pyproject.toml`, `uv.lock` | [README], [dependency policy] and [release archive] |
+| Runtime settings and CLI flags | `src/travel_demo/`, `dags/`, `dbt/profiles.yml` | [configuration reference] and [README] |
 | Commands, environments and hooks | `Makefile`, `.make/`, hook installer | This guide, [testing guide] and [Make guide] |
 | Acquisition, partitions, locks and replay | `src/travel_demo/`, tests | [architecture], [scenario walkthrough], [source evaluation] and [archive replay] |
 | Shared SQL ownership and immutable source | `dbt/packages.yml`, dbt lock and `config/dbt-package.json` | [shared dbt setup] and [release archive] |
@@ -275,6 +277,7 @@ Keep reports reproducible and respectful.  Follow the [support guide] and [secur
 public/private reporting boundaries.  The [MIT License] states the repository's license terms; this
 guide does not introduce a production support SLA.
 
+[branch-protection guide]: #protected-branches-and-pr-routing
 [release policy]: #release-policy
 [Make guide]: .make/README.md
 [agent instructions]: AGENTS.md
@@ -286,6 +289,7 @@ guide does not introduce a production support SLA.
 [security policy]: SECURITY.md
 [support guide]: SUPPORT.md
 [scenario walkthrough]: docs/ARCHITECTURE.md
+[configuration reference]: docs/CONFIGURATION.md
 [dependency policy]: docs/DEPENDENCIES.md
 [readiness guide]: docs/READINESS.md
 [documentation index]: docs/README.md

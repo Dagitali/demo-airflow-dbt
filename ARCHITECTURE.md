@@ -68,6 +68,8 @@ analytics scenario; source-specific units, grain and metrics require their own v
 [security policy] describes execution responsibilities, the [workflow map] owns automation
 boundaries and the [release policy] owns delivery safeguards.
 
+Use the [configuration reference] to distinguish supported settings from source changes.
+
 ## Change Impact and Sources of Truth
 
 Review ingestion and storage contracts in `src/travel_demo/`, shared SQL selection in `dbt/` and
@@ -81,6 +83,7 @@ than duplicating them here.
 [release policy]: CONTRIBUTING.md#release-policy
 [security policy]: SECURITY.md
 [scenario walkthrough]: docs/ARCHITECTURE.md
+[configuration reference]: docs/CONFIGURATION.md
 [archive replay]: docs/REPLAY.md
 [shared dbt setup]: docs/SHARED_DBT.md
 [testing guide]: docs/TESTING.md

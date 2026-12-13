@@ -26,7 +26,8 @@ Maintainer Notes
 
 The supported execution layout is a source checkout with the documented CLI, Make targets and
 orchestrator entry points.  Internal Python modules and generated dependency files are not a stable
-extension API.  See the [README] and [documentation index] for usage and operating limits.
+extension API.  See the [README], [configuration reference] and [documentation index] for usage,
+settings and operating limits.
 
 ### Supported Versions
 
@@ -61,6 +62,7 @@ optional publication; each remains a separately authorized operation.
 [release policy]: CONTRIBUTING.md#release-policy
 [README]: README.md
 [security policy]: SECURITY.md
+[configuration reference]: docs/CONFIGURATION.md
 [documentation index]: docs/README.md
 [testing guide]: docs/TESTING.md
 [release archive]: docs/releases/README.md

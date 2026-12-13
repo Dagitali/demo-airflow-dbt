@@ -39,7 +39,8 @@ The [contributing guide] provides the common entry points.  `make check-pre-push
 complete offline gate before the fixture DAG, including with parallel Make.  CI separates policy
 from the remaining checks to avoid repeating the full profile.  Consult the [testing guide] when
 selecting a focused local check or recording evidence.  A successful workflow is evidence for its
-revision; review the candidate's current results.
+revision; review the candidate's current results.  The [branch-protection guide] describes routing
+and the need to inspect actual hosted rules before integration.
 
 ## Release Boundary
 
@@ -51,6 +52,7 @@ separately before each release.
 [CI]: .github/workflows/ci.yml
 [Dependency Audit]: .github/workflows/dependencies.yml
 [contributing guide]: CONTRIBUTING.md
+[branch-protection guide]: CONTRIBUTING.md#protected-branches-and-pr-routing
 [release policy]: CONTRIBUTING.md#release-policy
 [dependency policy]: docs/DEPENDENCIES.md
 [testing guide]: docs/TESTING.md

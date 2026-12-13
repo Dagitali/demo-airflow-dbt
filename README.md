@@ -25,6 +25,7 @@ actual delay claims.  No cloud account or API key required.
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Quickstart](#quickstart)
+- [Configuration](#configuration)
 - [Orchestrator](#orchestrator)
 - [Incremental Processing and Recovery](#incremental-processing-and-recovery)
 - [Architecture](#architecture)
@@ -73,6 +74,12 @@ Query results with Python:
 ```sh
 uv run --no-sync python -c "import duckdb; print(duckdb.connect('data/travel.duckdb').sql('select * from analytics.mart_airport_day order by observation_date, station'))"
 ```
+
+## Configuration
+
+Use the [Configuration reference] for environment settings, command-specific flags and path rules.
+Select a warehouse explicitly when comparing fixture and live data, and use the same path for
+queries and scheduler operations.  Source-specific units remain in the [source evaluation].
 
 ## Orchestrator
 
@@ -141,8 +148,10 @@ This project uses the [MIT License].
 
 ## Contributing
 
-Follow the [contributing guide] for development and review, [support guide] for reproducible reports
-and [security policy] for sensitive findings.  Automated contributors follow the [agent instructions].
+Use [Branch protection] for integration routing and the [Release checklist] before preparing a
+candidate.  Follow the [contributing guide] for development and review, [support guide] for
+reproducible reports and [security policy] for sensitive findings.  Automated contributors follow
+the [agent instructions].
 
 <a id="standards-and-further-reading"></a>
 
@@ -158,11 +167,14 @@ belong in committed metadata rather than copied setup policy.
 [changelog]: CHANGELOG.md
 [Workflow map]: CI-CD-WORKFLOWS.md
 [contributing guide]: CONTRIBUTING.md
+[Branch protection]: CONTRIBUTING.md#protected-branches-and-pr-routing
 [release policy]: CONTRIBUTING.md#release-policy
+[Release checklist]: CONTRIBUTING.md#release-preparation
 [MIT License]: LICENSE
 [security policy]: SECURITY.md
 [support guide]: SUPPORT.md
 [scenario walkthrough]: docs/ARCHITECTURE.md
+[Configuration reference]: docs/CONFIGURATION.md
 [Documentation index]: docs/README.md
 [archive replay]: docs/REPLAY.md
 [shared dbt setup]: docs/SHARED_DBT.md
