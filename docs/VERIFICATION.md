@@ -266,7 +266,7 @@ Fresh-clone and hosted results are recorded in the feature PRs.  All changes rem
 review into develop; no merge, tag or publication follows from these local results.  The shared
 bundle pins its exact review commit; review the upstream shared-package PR before its consumers.
 
-[release policy]: PUBLICATION.md
+[release policy]: ../CONTRIBUTING.md#release-policy
 [shared dbt setup]: SHARED_DBT.md
 [testing guide]: TESTING.md
 [release branch CI]: https://github.com/Dagitali/demo-airflow-dbt/actions/runs/48989533386

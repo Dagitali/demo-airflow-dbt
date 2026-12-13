@@ -20,9 +20,9 @@ revisions.
 - [Document Scope](#document-scope)
 - [Start Here](#start-here)
 - [Validate Documentation](#validate-documentation)
-- [User Guides](#user-guides)
-- [Contributor and Maintainer Guides](#contributor-and-maintainer-guides)
-- [Documentation Ownership](#documentation-ownership)
+- [Guides](#guides)
+- [Topic Indexes](#topic-indexes)
+- [Related Repository Documents](#related-repository-documents)
 
 ## Document Scope
 
@@ -42,7 +42,7 @@ Run `make docs-check` after editing Markdown.  It checks local destinations, anc
 capitalization; review prose accuracy, external references and confidential content separately.
 Follow [Documentation synchronization] when commands or contracts change.
 
-## User Guides
+## Guides
 
 | Task | Guide |
 | --- | --- |
@@ -53,11 +53,12 @@ Follow [Documentation synchronization] when commands or contracts change.
 | Install or update shared SQL | [shared dbt setup] |
 | Capture inputs, replay or recover | [archive replay] |
 
-## Contributor and Maintainer Guides
+## Topic Indexes
 
 | Task | Guide |
 | --- | --- |
-| Set up hooks, style and environment selection | [Contributing] |
+| Set up hooks, style and environment selection | [Development setup] and [Contributing] |
+| Understand test discovery and fixtures | [Tests overview] |
 | Choose validation and record evidence | [testing guide] |
 | Review dependency origins and advisories | [dependency policy] |
 | Review CI responsibilities | [workflow map] |
@@ -66,7 +67,7 @@ Follow [Documentation synchronization] when commands or contracts change.
 | Find help or report an issue | [support guide] |
 | Report a sensitive vulnerability | [security policy] |
 
-## Documentation Ownership
+## Related Repository Documents
 
 Keep one maintained explanation for each procedure and link to it from entry points.  The
 [Documentation synchronization] section identifies the executable sources to check when behavior
@@ -78,14 +79,16 @@ installation guide or a live hosted-settings audit.
 [Changelog]: ../CHANGELOG.md
 [workflow map]: ../CI-CD-WORKFLOWS.md
 [Contributing]: ../CONTRIBUTING.md
+[Development setup]: ../CONTRIBUTING.md#development-setup
 [Documentation synchronization]: ../CONTRIBUTING.md#documentation-synchronization
+[release policy]: ../CONTRIBUTING.md#release-policy
 [Project overview]: ../README.md
 [Quick Start]: ../README.md#quick-start
 [security policy]: ../SECURITY.md
 [support guide]: ../SUPPORT.md
+[Tests overview]: ../tests/README.md
 [scenario walkthrough]: ARCHITECTURE.md
 [dependency policy]: DEPENDENCIES.md
-[release policy]: PUBLICATION.md
 [readiness guide]: READINESS.md
 [archive replay]: REPLAY.md
 [shared dbt setup]: SHARED_DBT.md

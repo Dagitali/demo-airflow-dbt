@@ -64,7 +64,7 @@ Popo source may include an immutable review commit after a release; review that 
 before integration rather than assuming a version label proves compatibility.  Make-source
 provenance is independently recorded in `.make/upstream.json`.
 
+[release policy]: ../CONTRIBUTING.md#release-policy
 [security policy]: ../SECURITY.md
 [dependency policy]: DEPENDENCIES.md
-[release policy]: PUBLICATION.md
 [verification history]: VERIFICATION.md
