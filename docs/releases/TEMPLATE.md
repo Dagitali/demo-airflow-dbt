@@ -65,6 +65,9 @@ work; generic package-artifact fields may be inapplicable to the source-checkout
 
 ## Deployment and Rollback
 
+Link the shared [release operations] and current [release policy], keeping historical outcomes
+separate from present routing and authorization.
+
 Describe explicit setup, generated SQL, warehouses, raw archives and schema compatibility.  Raw and
 dbt transactions have separate recovery boundaries.  Integration, GitFlow finishing, tagging and
 publication remain separately authorized.
@@ -77,4 +80,5 @@ candidate's test or advisory results to a new revision.
 [release policy]: ../../CONTRIBUTING.md#release-policy
 [testing guide]: ../TESTING.md
 [evidence boundaries]: README.md#evidence-boundaries
+[release operations]: README.md#release-operations
 [release notes template]: https://github.com/Dagitali/engineering/blob/main/templates/releases/python-package.md
