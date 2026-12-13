@@ -63,16 +63,18 @@ Current-checkout validation is never evidence that an old tag passed the same ch
 
 ### Release Operations
 
-The [release policy] owns validation, integration and publication safeguards.  Documentation changes
-do not authorize creating a release branch, finishing GitFlow, tagging, publication or hosted
-settings changes.  Preserve existing tags; versioned recovery sections describe only the
-release-specific effects and rollback considerations.  Current workflow declarations describe
-intended automation rather than evidence that a release operation occurred.
+The [release policy] owns validation, integration and publication safeguards.  The shared
+[release playbook] provides reusable preparation and closeout steps.  Documentation changes do not
+authorize creating a release branch, finishing GitFlow, tagging, publication or hosted settings
+changes.  Preserve existing tags; versioned recovery sections describe only the release-specific
+effects and rollback considerations.  Current workflow declarations describe intended automation
+rather than evidence that a release operation occurred.
 
 ## Maintaining the Archive
 
-1. Copy the template for an agreed candidate and reconcile scope with metadata and the changelog.
-2. Use the template's main sections in order: Highlights, Change Scope, Compatibility and
+1. Draft an agreed candidate using the shared [release notes template] and local
+   [release record requirements]; reconcile scope with metadata and the changelog.
+2. Use the project's main sections in order: Highlights, Change Scope, Compatibility and
    Configuration, Support Boundary, Validation, Deployment and Rollback, and Known Limitations and
    Follow-Up.  Include Breaking Changes and Deprecations under Compatibility and Configuration;
    retain useful version-specific subsections and keep the contents list aligned.  Record actual
@@ -89,7 +91,9 @@ until the next candidate scope is agreed.
 
 [changelog]: ../../CHANGELOG.md
 [release policy]: ../../CONTRIBUTING.md#release-policy
-[release notes template]: TEMPLATE.md
+[release record requirements]: TEMPLATE.md
+[release playbook]: https://github.com/Dagitali/engineering/blob/main/playbooks/release.md
+[release notes template]: https://github.com/Dagitali/engineering/blob/main/templates/releases/python-package.md
 [v0.0.0]: v0.0.0.md
 [v0.1.0]: v0.1.0.md
 [v0.1.1]: v0.1.1.md

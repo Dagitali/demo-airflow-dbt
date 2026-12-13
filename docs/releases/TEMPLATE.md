@@ -13,10 +13,12 @@ Maintainer Notes
 
 # Release Record Template
 
-Copy this structure to `vMAJOR.MINOR.PATCH.md` after agreeing the candidate scope.  Replace all
-placeholders and record only verified facts.  Use an explicit preparation date/status for an
-untagged candidate; final-form prose does not create a tag or publication.  Follow the
-[release policy] for review and authorization.
+Use the shared [release notes template] to draft a record.  This page retains the project's release
+section requirements and source-checkout boundaries.  Adapt the shared template's artifact fields to
+the actual supported contract; do not imply that wheel or source distributions were built.
+
+Create `vMAJOR.MINOR.PATCH.md` only for an agreed candidate.  Follow the [release policy] and
+[evidence boundaries]; prepared prose does not create a tag or publication.
 
 - [Highlights](#highlights)
 - [Change Scope](#change-scope)
@@ -30,44 +32,49 @@ untagged candidate; final-form prose does not create a tag or publication.  Foll
 
 ## Highlights
 
-Describe the user-visible outcome and candidate version, date and status.
+Identify this project's candidate version, status and verified event date/timezone.  State the
+user-visible result without inferring tagging or publication from metadata or successful checks.
 
 ## Change Scope
 
-Summarize reviewed changes; link the changelog and relevant design/operating guides.
+Tie scope to the reviewed diff and changelog.  Distinguish consumer code, shared SQL, dependency,
+configuration and documentation effects.
 
 ## Compatibility and Configuration
 
-Describe dependency, shared SQL, schema, configuration and upgrade effects.
+Describe CLI behavior, partition/schema contracts, shared package selection and environment effects.
+Keep distribution metadata separate from file-format and independently versioned SQL identifiers.
 
 ### Breaking Changes
 
-Identify confirmed breaks and migration steps; distinguish no recorded change from tested
-compatibility.
+Record confirmed interface or data migration requirements and supporting evidence.
 
 ### Deprecations
 
-Record deprecations and replacements, or explicitly state none were introduced after scope review.
+Identify affected commands or settings and their replacements, or state the limits of the record.
 
 ## Support Boundary
 
-State supported execution layout and platform boundaries without inheriting upstream promises.
+Preserve source-checkout and local writer/filesystem boundaries unless a separately reviewed change
+expands them.  Shared package or tool support promises do not automatically apply to this consumer.
 
 ## Validation
 
-Record revision, date, commands and completed local/hosted outcomes.  Identify pending checks and
-link evidence.  Follow the [evidence boundaries]; do not reuse results from another revision or
-imply advisory results are permanent.
+Use the [testing guide] for this project's gates.  Record exact local/hosted outcomes and pending
+work; generic package-artifact fields may be inapplicable to the source-checkout contract.
 
 ## Deployment and Rollback
 
-Explain explicit setup and recovery effects.  Preserve raw archives and warehouses; assess schema
-compatibility before reverting code.  Note that raw and dbt transactions are separate.  Merging,
-tagging and publication remain separately authorized operations.
+Describe explicit setup, generated SQL, warehouses, raw archives and schema compatibility.  Raw and
+dbt transactions have separate recovery boundaries.  Integration, GitFlow finishing, tagging and
+publication remain separately authorized.
 
 ## Known Limitations and Follow-Up
 
-Record material limits and reviewed follow-up work without promising unimplemented features.
+Retain release-specific evidence gaps and next verification steps.  Do not transfer an earlier
+candidate's test or advisory results to a new revision.
 
 [release policy]: ../../CONTRIBUTING.md#release-policy
+[testing guide]: ../TESTING.md
 [evidence boundaries]: README.md#evidence-boundaries
+[release notes template]: https://github.com/Dagitali/engineering/blob/main/templates/releases/python-package.md
