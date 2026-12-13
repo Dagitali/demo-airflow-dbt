@@ -88,7 +88,7 @@ consistent with the reviewed record.  Changes after a prepared candidate belong 
 until the next candidate scope is agreed.
 
 [changelog]: ../../CHANGELOG.md
-[release policy]: ../PUBLICATION.md
+[release policy]: ../../CONTRIBUTING.md#release-policy
 [release notes template]: TEMPLATE.md
 [v0.0.0]: v0.0.0.md
 [v0.1.0]: v0.1.0.md
