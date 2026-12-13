@@ -81,7 +81,7 @@ labels.  Documentation work does not authorize implementation, permission or hos
 
 Use the selected locked environment.  Checks must not synchronize dependencies implicitly.  A local
 pass does not establish live API availability or hosted CI success.  See the [testing guide] for
-test selection and evidence boundaries.
+test selection and evidence boundaries, and the [test layout] for discovery and fixture ownership.
 
 ## Git and Automation
 
@@ -112,5 +112,6 @@ staged, committed or pushed.  Distinguish local evidence from hosted results.
 [workflow map]: CI-CD-WORKFLOWS.md
 [contributing guide]: CONTRIBUTING.md
 [documentation synchronization guide]: CONTRIBUTING.md#documentation-synchronization
-[release policy]: docs/PUBLICATION.md
+[release policy]: CONTRIBUTING.md#release-policy
 [testing guide]: docs/TESTING.md
+[test layout]: tests/README.md

@@ -63,7 +63,7 @@ See the [support guide] for the support boundary and the [release policy] for de
 
 [architecture]: ARCHITECTURE.md
 [workflow map]: CI-CD-WORKFLOWS.md
+[release policy]: CONTRIBUTING.md#release-policy
 [support guide]: SUPPORT.md
-[release policy]: docs/PUBLICATION.md
 [reporting configuration]: https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository
 [Report a vulnerability]: https://github.com/Dagitali/demo-airflow-dbt/security/advisories/new

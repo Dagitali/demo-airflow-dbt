@@ -129,9 +129,9 @@ units and interpretation.  The [shared dbt setup] owns the external SQL integrat
 ## Development
 
 Run `make check-pre-push` for the complete offline gate and fixture pipeline.  Use the
-[contributing guide] for style and environment selection, the [Workflow map] for automation ownership
-and the [release policy] for candidate validation.  Fixture success does not verify live-source
-access.
+[contributing guide] for style and environment selection, the [Workflow map] for automation
+ownership and the [release policy] for candidate validation.  The [test layout] describes test
+discovery.  Fixture success does not verify live-source access.
 
 <a id="contributing-and-license"></a>
 
@@ -158,14 +158,15 @@ belong in committed metadata rather than copied setup policy.
 [changelog]: CHANGELOG.md
 [Workflow map]: CI-CD-WORKFLOWS.md
 [contributing guide]: CONTRIBUTING.md
+[release policy]: CONTRIBUTING.md#release-policy
 [MIT License]: LICENSE
 [security policy]: SECURITY.md
 [support guide]: SUPPORT.md
 [scenario walkthrough]: docs/ARCHITECTURE.md
-[release policy]: docs/PUBLICATION.md
 [Documentation index]: docs/README.md
 [archive replay]: docs/REPLAY.md
 [shared dbt setup]: docs/SHARED_DBT.md
 [source evaluation]: docs/SOURCES.md
 [release archive]: docs/releases/README.md
 [uv]: https://docs.astral.sh/uv/
+[test layout]: tests/README.md

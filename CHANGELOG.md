@@ -33,6 +33,8 @@ No additional changes recorded.
 Prepared patch candidate; no tag or publication is created by this entry.  See the
 [v0.2.2 release record].
 
+- Centralize release policy and contributor procedures at Popo-compatible anchors; retain the
+  publication guide's entry points and document test layout without changing test discovery.
 - Standardize overview, agent, architecture and historical release-record organization with Popo;
   retain old heading anchors and historical evidence while linking canonical procedures.
 - Align reusable support, security, documentation and release guidance with Popo; preserve scenario

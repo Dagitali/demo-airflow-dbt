@@ -58,9 +58,9 @@ deadline, backport window or stable-release support period.  Review compatibilit
 updating a pinned revision.  The [release policy] distinguishes validation, integration, tagging and
 optional publication; each remains a separately authorized operation.
 
+[release policy]: CONTRIBUTING.md#release-policy
 [README]: README.md
 [security policy]: SECURITY.md
-[release policy]: docs/PUBLICATION.md
 [documentation index]: docs/README.md
 [testing guide]: docs/TESTING.md
 [release archive]: docs/releases/README.md

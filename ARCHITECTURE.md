@@ -72,14 +72,16 @@ boundaries and the [release policy] owns delivery safeguards.
 
 Review ingestion and storage contracts in `src/travel_demo/`, shared SQL selection in `dbt/` and
 scheduler behavior in `dags/`.  Use the [documentation synchronization guide] to identify affected
-maintained guides and the [testing guide] to select validation.  Keep data grain, units and source
-interpretation in the [scenario walkthrough] rather than duplicating them here.
+maintained guides and the [testing guide] to select validation.  The [test layout] describes suite
+ownership.  Keep data grain, units and source interpretation in the [scenario walkthrough] rather
+than duplicating them here.
 
 [workflow map]: CI-CD-WORKFLOWS.md
 [documentation synchronization guide]: CONTRIBUTING.md#documentation-synchronization
+[release policy]: CONTRIBUTING.md#release-policy
 [security policy]: SECURITY.md
 [scenario walkthrough]: docs/ARCHITECTURE.md
-[release policy]: docs/PUBLICATION.md
 [archive replay]: docs/REPLAY.md
 [shared dbt setup]: docs/SHARED_DBT.md
 [testing guide]: docs/TESTING.md
+[test layout]: tests/README.md

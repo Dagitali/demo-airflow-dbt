@@ -51,6 +51,6 @@ separately before each release.
 [CI]: .github/workflows/ci.yml
 [Dependency Audit]: .github/workflows/dependencies.yml
 [contributing guide]: CONTRIBUTING.md
+[release policy]: CONTRIBUTING.md#release-policy
 [dependency policy]: docs/DEPENDENCIES.md
-[release policy]: docs/PUBLICATION.md
 [testing guide]: docs/TESTING.md
