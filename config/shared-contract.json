@@ -24,7 +24,7 @@
     "docs/DEPENDENCIES.md": "4abddc224b55acd603b334a00cef83a60c7beeddd3c14408c9f1288c67bb50a7",
     "tests/integration/test_dbt.py": "637327f8c438145e69737c56f84580c1a27730efaf69ca313aedee98f0f00717",
     "tests/integration/test_recovery.py": "4eb1389a17b9a89286c0ea5e4d6c8bd3690143daa0421ee5441a10a635093339",
-    "docs/releases/README.md": "80da02a850a01725830021e609784ea42e9cc3a42b289eaa0434bf73747f6c22",
+    "docs/releases/README.md": "150fa3c2c368138bc67f1ca4a596b24eb914de4a0bd5701463d747d62b421faa",
     "docs/releases/v0.1.5.md": "ceab9b040641025039952be9444a9d137eda1b16e9e18efea1c7c8e4f6e011b5",
     "dbt/packages.yml": "3988c4d1b6451f3b8982b7d7a395c21ac6eb4f885fff9ed1b2d6e86f6c844df2",
     "config/dbt-package.json": "d78c6c93b3b99f20d2b48663f4f307109d54d3578f0451b455d7bfb8209b4c29",

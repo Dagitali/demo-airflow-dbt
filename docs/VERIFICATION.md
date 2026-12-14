@@ -17,6 +17,7 @@ These dated snapshots preserve evidence for particular revisions.  They do not e
 checkout’s test counts, dependency baseline or hosted settings.  Use the [testing guide] for
 maintained validation procedures.
 
+- [Release 0.2.2 Validation — 2026-12-13](#release-022-validation--2026-12-13)
 - [Dependency Policy Snapshot — 2026-12-13](#dependency-policy-snapshot--2026-12-13)
   - [Recorded Tooling Baseline](#recorded-tooling-baseline)
   - [Recorded Release Decision](#recorded-release-decision)
@@ -34,6 +35,37 @@ maintained validation procedures.
 - [Validation Consistency Pass — 2026-12-03](#validation-consistency-pass--2026-12-03)
 - [CI and Dependency Repair — 2026-12-09](#ci-and-dependency-repair--2026-12-09)
 - [Shared dbt, Locking and Replay — 2026-12-09](#shared-dbt-locking-and-replay--2026-12-09)
+
+## Release 0.2.2 Validation — 2026-12-13
+
+Recorded December 13, 2026 (America/New_York); process logs use UTC.  Validation used
+`release/0.2.2` baseline `db40520b0b220cc7e9a4181f92350de553fe474c` plus the final
+release-documentation edits.  The disposable bootstrap snapshot was
+`febc31c8e45e0bf0fa17959235810c11cf3c56bb`; its local test commits did not change this repository's
+branch, HEAD or index.
+
+Environment: Darwin 27.2.0 (arm64), Python 3.13.15, Airflow 3.4.0, dbt-core 1.12.7, dbt-duckdb
+1.11.1, DuckDB 2.0.1.
+
+- `make install`: locked setup, approved origins/hashes, external dbt package verification and
+  installed dependency compatibility passed.
+- `make check-pre-push`: complete offline quality gate and all 107 tests passed.  The actual Airflow
+  fixture DAG completed extraction and transformation successfully.
+- `scripts/check_bootstrap.py` against the prepared snapshot: anonymous immutable Popo source
+  verification, 107 tests in each default/alternate environment, all-file hooks and actual Git
+  commits with minimal GUI-style PATH passed.  Validation preserved metadata and lockfile bytes.
+- The strict isolated advisory audit checked all 195 locked registry entries and found zero known
+  vulnerabilities at execution time; no advisories were ignored.  Local/Git source verification
+  remains separate from registry lookup.
+- Installed/Python/editable-lock/consumer-dbt metadata agree on 0.2.2.  Third-party pins and shared
+  SQL selection are unchanged.  Release-record coverage and release-changelog checks passed.
+- After recording outcomes, local Markdown links/anchors, Title Case headings, configured Popo
+  guardrails, contract hashes and offline lock verification passed; `git diff --check` passed.
+
+Local Make commands placed the selected `.venv/bin` on the caller's PATH.  Final edits after the
+snapshot record these outcomes and were checked as documentation.  Source code and dependency
+selections did not change.  No live API run, new hosted CI result, remote tag verification or GitHub
+publication is asserted by these results.
 
 ## Dependency Policy Snapshot — 2026-12-13
 

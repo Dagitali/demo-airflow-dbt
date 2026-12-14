@@ -30,32 +30,18 @@ No additional changes recorded.
 
 ## [0.2.2] - 2026-12-13
 
-Prepared patch candidate; no tag or publication is created by this entry.  See the
-[v0.2.2 release record].
+See the [v0.2.2 release record] for compatibility, upgrade instructions and validation.
 
-- Standardize release-record navigation to current safeguards and version-specific changelog
-  entries using Popo-equivalent reference names and exact destination ordering.
-- Keep dependency policy independent of mutable pins; preserve the prior tooling snapshot in dated
-  verification history and align the remaining supported README navigation with Popo.
-- Document reusable design constraints and connect verified shared onboarding, task, interface,
-  evidence and CI-incident guidance using Popo-equivalent reference names.
-- Link shared Engineering release/testing procedures and the blank release template as in Popo;
-  retain project-owned record requirements and remove stale routing/settings claims from readiness.
-- Add a source-verified configuration reference and Popo-compatible configuration, routing and
-  release-checklist navigation without changing application settings.
-- Centralize release policy and contributor procedures at Popo-compatible anchors; retain the
-  publication guide's entry points and document test layout without changing test discovery.
-- Standardize overview, agent, architecture and historical release-record organization with Popo;
-  retain old heading anchors and historical evidence while linking canonical procedures.
-- Align reusable support, security, documentation and release guidance with Popo; preserve scenario
-  contracts, historical evidence and explicit GitFlow authorization boundaries.
-- Reuse equivalent reference-link labels and destination ordering, with shared release-evidence
-  guidance linked from versioned records.
-- Capture the discovered `uv` directory in generated Git hooks so GUI commits can run lock checks;
-  verify minimal-PATH commits, quoted paths and missing-tool setup errors.
-- Restore the missing v0.2.1 release record and changelog/archive entries using verified tag
-  history.
-- Align Python, editable-lock and consumer dbt version metadata at 0.2.2; preserve dependency pins.
+- Fix GUI Git hooks by capturing the selected Python tools and discovered `uv` directory; verify
+  quoted paths, missing-tool errors and minimal-PATH commits in default and alternate environments.
+- Generalize architecture, design, configuration, contributor, support, security, testing and
+  workflow documentation using Popo-compatible headings, reference names and destination ordering.
+- Link shared Engineering procedures and templates while retaining project-owned commands,
+  release-record requirements, historical evidence and explicit GitFlow authorization.
+- Restore the missing v0.2.1 record and changelog entry, align release navigation, and preserve
+  existing tags and their metadata discrepancies.
+- Align Python, editable-lock and consumer dbt version metadata at 0.2.2 without changing
+  third-party pins, the shared SQL revision or application data contracts.
 
 ## [0.2.1] - 2026-12-13
 
