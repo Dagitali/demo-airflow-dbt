@@ -27,8 +27,8 @@ Release-aligned records preserve scope, compatibility and evidence for specific 
 
 ## 0.2 Series
 
-- [v0.2.2] — planned, prepared 2026-12-13: Documentation alignment, restored release history and
-  consistent patch-version metadata; untagged candidate on the existing feature branch.
+- [v0.2.2] — 2026-12-13: GUI-safe Git hooks, reusable documentation, restored release history and
+  consistent patch-version metadata.
 - [v0.2.1] — 2026-12-13: Pinned CI setup action update; retrospective record preserves the original
   metadata discrepancy and historical evidence limits.
 
