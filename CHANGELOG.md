@@ -14,6 +14,8 @@ Maintainer Notes
 # Changelog
 
 - [Unreleased](#unreleased)
+- [\[0.2.2\] - 2026-12-13](#022---2026-12-13)
+- [\[0.2.1\] - 2026-12-13](#021---2026-12-13)
 - [\[0.2.0\] - 2026-12-12](#020---2026-12-12)
 - [\[0.1.6\] - 2026-12-09](#016---2026-12-09)
 - [\[0.1.5\] - 2026-12-09](#015---2026-12-09)
@@ -25,6 +27,28 @@ Maintainer Notes
 ## Unreleased
 
 No additional changes recorded.
+
+## [0.2.2] - 2026-12-13
+
+See the [v0.2.2 release record] for compatibility, upgrade instructions and validation.
+
+- Fix GUI Git hooks by capturing the selected Python tools and discovered `uv` directory; verify
+  quoted paths, missing-tool errors and minimal-PATH commits in default and alternate environments.
+- Generalize architecture, design, configuration, contributor, support, security, testing and
+  workflow documentation using Popo-compatible headings, reference names and destination ordering.
+- Link shared Engineering procedures and templates while retaining project-owned commands,
+  release-record requirements, historical evidence and explicit GitFlow authorization.
+- Restore the missing v0.2.1 record and changelog entry, align release navigation, and preserve
+  existing tags and their metadata discrepancies.
+- Align Python, editable-lock and consumer dbt version metadata at 0.2.2 without changing
+  third-party pins, the shared SQL revision or application data contracts.
+
+## [0.2.1] - 2026-12-13
+
+- Update the pinned GitHub Actions `astral-sh/setup-uv` revision from 10.4.0 to 10.4.2 and refresh
+  the reviewed workflow hash.
+- Historical tag retains Python/dbt metadata 0.2.0; this retrospective entry does not alter the tag
+  or assert historical validation.  See the [v0.2.1 release record].
 
 ## [0.2.0] - 2026-12-12
 
@@ -82,7 +106,7 @@ This entry describes a prepared candidate, not an existing tag or publication.  
 
 These notes were already present in the v0.1.4 tag.  They are retained as the historical baseline
 and are not newly introduced by 0.1.5.  See the [historical tag records][reading guide] for
-version-specific scope and original tag/metadata evidence.
+version-specific scope and original tag/metadata evidence in the [release notes archive].
 
 - Reject stale locks and keep validation commands free of environment syncing.
 - Serialize checks before smoke, honor alternate hook environments, and parse Markdown headings
@@ -97,5 +121,8 @@ version-specific scope and original tag/metadata evidence.
 - Add pinned local guardrails and typed NumPy ingestion contracts.
 - Enforce offline CI, dependency updates and shared contract drift checks.
 
+[release notes archive]: docs/releases/README.md
 [reading guide]: docs/releases/README.md#reading-the-records
 [release preparation]: docs/releases/v0.1.5.md
+[v0.2.1 release record]: docs/releases/v0.2.1.md
+[v0.2.2 release record]: docs/releases/v0.2.2.md
