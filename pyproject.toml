@@ -15,7 +15,7 @@ dependencies = [
   "duckdb>=1.4,<3",
   "requests>=2.32,<3",
   "dbt-duckdb>=1.9,<2",
-  "apache-airflow==3.4.0",
+  "apache-airflow==3.4.1",
 ]
 
 [project.scripts]
